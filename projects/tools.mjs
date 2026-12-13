@@ -5,9 +5,9 @@ export const tools = [
     tags: ['跨檔貼上', '合併與拆分', '圖片轉換', '文字辨識'],
     url: 'https://koviankevin.github.io/pdf-image-studio/',
     update: {
-      publishedAt: '2026-12-13T00:50:17Z', version: 'v1.2.1',
-      revision: '613765afbe0af3afacbf3d4cc47771b8bbb77761',
-      source: 'https://github.com/koviankevin/pdf-image-studio/actions/runs/49046174233'
+      publishedAt: '2026-12-13T02:21:30Z', version: 'v1.2.2',
+      revision: 'cdb8e539fb3be7dccd56e8e28ee7feed4369f405',
+      source: 'https://github.com/koviankevin/pdf-image-studio/actions/runs/49053254467'
     }
   },
   {
