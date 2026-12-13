@@ -1,109 +1,58 @@
 <!doctype html>
-<html lang="zh-Hant-TW">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GuanHong Liu ｜ 旅行手記與軟體作品</title>
-<meta name="description" content="GuanHong Liu 的旅行手記與軟體作品。從布拉格到維也納，一起重讀 2018 年秋天的十二天捷奧蜜月。">
-<meta name="theme-color" content="#fbfaf5">
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#fdfcf9">
 <link rel="canonical" href="https://koviankevin.github.io/">
 <meta property="og:title" content="GuanHong Liu ｜ 旅行手記與軟體作品">
-<meta property="og:image" content="https://koviankevin.github.io/travel/2018-czech-austria/img/8-127.webp">
-<style>
-*{box-sizing:border-box}
-:root{--paper:#fbfaf5;--ink:#123f39;--light:#536b63;--rule:#ced8ce;--accent:#9d4d29;--serif:Georgia,"Noto Serif TC","Songti TC","PMingLiU",serif;color:var(--ink);font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--paper);scroll-padding-top:16px}
-body,h1,h2,p,figure{margin:0}
-body{width:min(89%,1250px);margin:auto}
-a{color:inherit;text-decoration:none}
-a:focus-visible{outline:3px solid #c96329;outline-offset:6px}
-svg{display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65}
-header,nav,.name,.action,footer,.art,figcaption,.headline,nav a,.repo,.signature{display:flex;align-items:center}
-header,footer,.headline,figcaption{justify-content:space-between}
-header{min-height:85px;border-bottom:1px solid var(--rule)}
-.name{font:bold 25px var(--serif);gap:13px;letter-spacing:-.025em}
-.name svg{width:49px;color:#21635d}
-nav{gap:clamp(24px,3.7vw,54px);font-size:15px}
-nav a{gap:6px;font-weight:600;letter-spacing:.05em}
-nav a:hover,footer a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:6px}
-.out{width:17px;height:17px;flex:none}
-#travel{display:grid;grid-template-columns:36fr 64fr;gap:4%;align-items:center;margin:clamp(44px,5vw,74px) 0 clamp(58px,6vw,92px)}
-.art{font:600 14px/1.5 var(--serif);letter-spacing:.17em;color:var(--accent);gap:13px}
-.art:before{content:"";height:1px;width:34px;background:currentColor}
-.art em{font:italic 18px var(--serif);letter-spacing:0}
-h1{font:700 clamp(48px,5.6vw,84px)/1.17 var(--serif);letter-spacing:.06em;margin:.38em 0 .25em}
-.date{font:italic clamp(18px,1.5vw,22px)/1.6 var(--serif);color:var(--light);letter-spacing:.025em}
-.desc{font:clamp(16px,1.3vw,19px)/2 var(--serif);max-width:21em;margin:1.38em 0 1.7em;letter-spacing:.045em;text-wrap:pretty}
-.action{background:var(--ink);color:white;gap:26px;width:max-content;padding:15px 23px;font-size:16px;font-weight:600;letter-spacing:.08em;border-radius:3px}
-.action:hover{background:#23665e}
-.action svg{width:24px}
-figure a{display:block;overflow:hidden}
-img{width:100%;display:block;aspect-ratio:1.53;object-fit:cover}
-figcaption{margin-top:14px;font:italic 15px var(--serif);letter-spacing:.01em;color:var(--light)}
-figcaption span:first-child{font-style:normal;letter-spacing:.12em;font-size:14px}
-.headline{border-bottom:2px solid var(--ink);padding-bottom:20px;gap:15px}
-h2{font:bold clamp(26px,2.5vw,37px)/1.25 var(--serif);letter-spacing:.08em}
-h2 em{font:italic .66em var(--serif);letter-spacing:0;color:var(--light);margin-left:18px}
-.signature{font:italic 17px var(--serif);gap:8px}
-.signature:hover{color:var(--accent)}
-.repos{display:grid;grid-template-columns:1fr 1fr;column-gap:6%}
-.repo{padding:26px 4px;border-bottom:1px solid var(--rule);gap:19px}
-.repo .icon{width:32px;height:32px;flex-shrink:0;color:#21635d}
-.repo span{display:block;line-height:1.65}
-.repo b{font:700 21px/1.4 var(--serif);letter-spacing:.04em}
-.repo small{font:italic 16px var(--serif);margin-left:9px;color:var(--light)}
-.repo .brief{font-size:14px;color:var(--light);margin-top:5px}
-.repo .out{margin-left:auto}
-.repo:hover,.repo:hover .icon,.repo:hover small{color:var(--accent)}
-footer{padding:32px 0 38px;color:var(--light);font-size:14px;gap:15px}
-footer span{font:16px var(--serif)}
-@media(max-width:920px){
- #travel{grid-template-columns:40fr 60fr;gap:3%}img{aspect-ratio:1.16;object-position:55% center}
- .repo{gap:12px}.repo .icon{width:26px;height:26px}.repo small{font-size:14px}
-}
-@media(max-width:760px){
- header{min-height:72px}.name{font-size:21px;gap:9px}.name svg{width:36px}nav{font-size:14px;gap:16px}nav .external{display:none}
- #travel{display:flex;flex-direction:column-reverse;gap:27px;align-items:stretch;margin:26px 0 54px}
- img{aspect-ratio:1.43}figcaption{font-size:14px;margin-top:9px}figcaption span:first-child{font-size:13px}
- .art{font-size:13px}.art em{font-size:16px}.desc{max-width:32em;margin:15px 0 20px;font-size:17px;line-height:1.88}
- h1{font-size:clamp(44px,12vw,62px);margin:.29em 0 .2em}.date{font-size:17px}.action{padding:13px 19px;font-size:15px}
- .repos{grid-template-columns:1fr}.repo{padding:22px 0;gap:15px}.repo b{font-size:19px}.headline{padding-bottom:14px}
- .signature{font-size:16px;gap:4px}h2 em{font-size:17px;margin-left:9px}
-}
-@media(max-width:410px){.name{font-size:18px;gap:6px}.name svg{width:31px}nav{font-size:13px;gap:12px}.repo small{display:none}h2 em{display:none}}
-@media(max-width:350px){.name svg,figcaption span:last-child{display:none}}
-</style>
-</head>
-<body id="top">
-<header>
-<a href="#top" class="name"><svg viewBox="0 0 47 32" aria-hidden="true"><path d="M1 26 15 8l6 8L29 4l17 22M10 26l11-10 7 10M25 10l5 4 3-3M2 30h42"/><circle cx="8" cy="5" r="3"/></svg>GuanHong Liu</a>
-<nav aria-label="首頁導覽"><a href="#travel">旅行手記</a><a href="#projects">作品集</a><a class="external" href="https://github.com/koviankevin">GitHub <svg class="out" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4H6m10 0v10"/></svg></a></nav>
-</header>
-<main>
-<section id="travel" aria-labelledby="story">
-<div>
-<div class="art">旅行手記 <em lang="en">Travel Journal</em></div>
-<h1 id="story"><a href="travel/2018-czech-austria/index.html">捷奧蜜月</a></h1>
-<p class="date">17 – 28 September 2018</p>
-<p class="desc">從布拉格一路走到維也納。那年秋天，我們把中秋假期也算進蜜月裡，想看看國外的月亮有沒有比較圓。</p>
-<a class="action" href="travel/2018-czech-austria/index.html">讀十二天的遊記<svg viewBox="0 0 26 20" aria-hidden="true"><path d="M2 10h21m-7-7 7 7-7 7"/></svg></a>
-</div>
-<figure>
-<a href="travel/2018-czech-austria/index.html#day8" aria-label="讀第八天的遊記"><img src="travel/2018-czech-austria/img/8-127.webp" alt="兩人坐在草地上的木椅，一起望向遠山" fetchpriority="high"></a>
-<figcaption><span>第八天 · 一起望向遠山</span><span>24 Sep 2018</span></figcaption>
-</figure>
-</section>
-<section id="projects" aria-labelledby="works">
-<div class="headline"><h2 id="works">軟體作品<em lang="en">Projects</em></h2><a class="signature" href="https://github.com/koviankevin?tab=repositories">GitHub <svg class="out" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4H6m10 0v10"/></svg></a></div>
-<div class="repos">
-<a class="repo" href="https://github.com/koviankevin/inkread"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1zM12 6v15M5 9l4 .4M5 12l4 .4M15 9l4-.4M15 12l4-.4"/></svg><span><b>墨閱</b><small>Inkread</small><span class="brief">閱讀 Markdown、圖表與數學公式，離線也能使用。</span></span><svg class="out" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4H6m10 0v10"/></svg></a>
-<a class="repo" href="https://github.com/koviankevin/audio-cutter"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 11v2m4-6v10m4-14v18m4-16v14m4-11v8m4-6v4"/></svg><span><b>音剪</b><small>Audio Cutter</small><span class="brief">剪輯、合併音檔，預聽之後再匯出。</span></span><svg class="out" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4H6m10 0v10"/></svg></a>
-<a class="repo" href="https://github.com/koviankevin/pdf-image-studio"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H4V2h2m8 0v6h6M7 18l4-5 3 3 3-2M8 9h.1"/></svg><span><b>紙間</b><small>PDF Image Studio</small><span class="brief">整理 PDF 頁面，將文件轉成圖片。</span></span><svg class="out" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4H6m10 0v10"/></svg></a>
-<a class="repo" href="https://github.com/koviankevin/ClipPocket"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h16v12q-2 5-8 7-6-2-8-7zM10 8l5 3-5 3z"/></svg><span><b>ClipPocket</b><span class="brief">在 Windows 上下載公開影片，帶著走、離線看。</span></span><svg class="out" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4H6m10 0v10"/></svg></a>
-<a class="repo" href="https://github.com/koviankevin/trace-studio"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M7 6h6v3H7zM11 12h9v3h-9zM7 18h3M17 3v5"/></svg><span><b>時跡</b><small>Trace Studio</small><span class="brief">沿著時間軸查看 Chrome Trace 的事件與關聯。</span></span><svg class="out" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4H6m10 0v10"/></svg></a>
-<a class="repo" href="https://github.com/koviankevin/tflite-explorer"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span><b>模鏡</b><small>Model Lens</small><span class="brief">探索 TFLite 與 MLIR 模型的結構及節點連線。</span></span><svg class="out" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4H6m10 0v10"/></svg></a>
-</div>
-</section>
-</main>
-<footer><span>© GuanHong Liu</span><a href="#top">回到頂端 ↑</a></footer>
+<meta property="og:image" content="https://koviankevin.github.io/travel/2018-czech-austria/img/7-134.webp">
+<meta name="description" content="GuanHong Liu 的捷奧蜜月遊記與軟體作品。2018 年秋天從布拉格到維也納，十二天的行程、十一篇手記與七十七張照片。">
+<title>旅行手記與軟體作品 ｜ GuanHong Liu</title>
+<link rel="icon" type="image/svg+xml" href="mark.svg"><link rel="stylesheet" href="style.css">
+</head><body id="top">
+<a class="skip" href="#main">跳至主要內容</a>
+<header class="mast"><div class="wrap head"><a class="brand" href="index.html"><svg class="mark" viewBox="0 0 60 46" aria-hidden="true"><circle cx="17.8" cy="11.2" r="6.4" fill="#cf633b" stroke="none"/><g fill="none" stroke="currentColor" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 32.5 18 18l5 4L35 6.5l22 26M13.5 32l10-10 4 5.2 7.5-10 6 7 3.5-4M23.5 32.5l4-5.3M5 37c9-3 14 3 24.5 0s16 2.5 25-.2M17 42c7 1 9.5 1.1 15-.3s8.5-.2 12 .4"/></g></svg>GuanHong Liu</a>
+<nav id="nav" aria-label="網站導覽"><a aria-current="page" href="index.html">首頁</a><a href="trips.html">旅行遊記</a><a href="index.html#projects">軟體作品</a></nav>
+<div class="utilities"><button type="button" class="find" aria-label="搜尋全站" aria-haspopup="dialog" title="搜尋文章和作品"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.4" cy="10.4" r="7.45"/><path d="m16.2 16.2 5 5"/></svg></button>
+<a class="hub" href="https://github.com/koviankevin" target="_blank" rel="noreferrer">GitHub <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<button class="burger" aria-label="開啟導覽" aria-expanded="false" aria-controls="nav"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+</div></header>
+<main id="main"><h1 class="sr">GuanHong Liu 的旅行手記與軟體作品</h1>
+<div class="hero" role="region" aria-roledescription="輪播" aria-label="封面選讀">
+<section class="slide active" aria-label="1 / 3，捷奧蜜月">
+<img src="travel/2018-czech-austria/img/7-134.webp" alt="渡船駛過哈修塔特湖，右岸是教堂和小鎮" fetchpriority="high">
+<div class="wrap inner"><div class="lead">
+<div class="eyeline"><i></i>旅行遊記<span>2018.09.17 — 09.28</span></div>
+<h2>捷奧蜜月</h2><p>那年秋天，我們把中秋假期也算進蜜月裡，<br>想看看國外的月亮有沒有比較圓。</p>
+<a class="cta" href="travel/2018-czech-austria/index.html">閱讀遊記<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+</div><div class="location"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>哈修塔特，奧地利</div></div></section><section class="slide" inert aria-hidden="true" aria-label="2 / 3，克倫洛夫">
+<img src="travel/2018-czech-austria/img/6-187.webp" alt="城堡花園前的小鎮全景" fetchpriority="low">
+<div class="wrap inner"><div class="lead">
+<div class="eyeline"><i></i>旅行遊記<span>2018.09.22</span></div>
+<h2>克倫洛夫</h2><p>沿著伏爾塔瓦河，繞進紅屋頂的小鎮。<br>天黑之前，還趕得上爬一趟彩繪塔。</p>
+<a class="cta" href="travel/2018-czech-austria/index.html#day6">讀第六天<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+</div><div class="location"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>克倫洛夫，捷克</div></div></section><section class="slide" inert aria-hidden="true" aria-label="3 / 3，一起望向遠山">
+<img src="travel/2018-czech-austria/img/8-127.webp" alt="兩人在木椅上望向遠山" fetchpriority="low">
+<div class="wrap inner"><div class="lead">
+<div class="eyeline"><i></i>旅行遊記<span>2018.09.24</span></div>
+<h2>一起望向遠山</h2><p>坐小火車進鹽礦，搭船遊國王湖。<br>回到飯店，還有這張望著山的長椅。</p>
+<a class="cta" href="travel/2018-czech-austria/index.html#day8">讀第八天<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+</div><div class="location"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>貝西特斯加登，德國</div></div></section>
+<div class="wrap slider"><div class="slidebar">
+<button aria-label="上一張封面"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H4m7-7-7 7 7 7"/></svg></button><button aria-label="下一張封面"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+<div class="count"><span>01</span><div class="track"><div></div></div>03</div>
+<span class="sr" id="now" aria-live="polite"></span></div></div>
+</div><section class="wrap block"><div class="titlebar"><h2>精選遊記</h2><a class="more" href="trips.html">全部遊記<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div><div class="grid"><article><a class="card" href="travel/2018-czech-austria/index.html#day6">
+<div class="crop"><img src="travel/2018-czech-austria/img/6-187.webp" alt="" loading="lazy"></div>
+<div class="meta"><b>旅行遊記　·　DAY 06</b><i></i><span>2018.09.22</span></div>
+<h3>克倫洛夫的紅屋頂</h3><p>沿著伏爾塔瓦河繞進小鎮，爬上彩繪塔，傍晚換上復古禮服去吃晚餐。</p></a></article><article><a class="card" href="travel/2018-czech-austria/index.html#day7">
+<div class="crop"><img src="travel/2018-czech-austria/img/7-122.webp" alt="" loading="lazy"></div>
+<div class="meta"><b>旅行遊記　·　DAY 07</b><i></i><span>2018.09.23</span></div>
+<h3>哈修塔特，明信片裡的湖畔</h3><p>搭纜車上山，再走進湖邊的小鎮。到了聖沃夫岡，房間裡還有一份小禮物。</p></a></article><article><a class="card" href="travel/2018-czech-austria/index.html#day10">
+<div class="crop"><img src="travel/2018-czech-austria/img/10-168.webp" alt="" loading="lazy"></div>
+<div class="meta"><b>旅行遊記　·　DAY 10</b><i></i><span>2018.09.26</span></div>
+<h3>維也納的蛋糕與音樂會</h3><p>從熊布朗宮的花園到沙河酒店，最後一站是燈火通明的金色大廳。</p></a></article></div></section><section class="wrap block works" id="projects"><div class="titlebar"><h2>軟體作品</h2><a target="_blank" rel="noreferrer" class="more" href="https://github.com/koviankevin?tab=repositories">所有作品 <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div><div class="repos"><a class="repo" target="_blank" rel="noreferrer" href="https://github.com/koviankevin/inkread"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1zM12 6v15M5 9l4 .4M5 12l4 .4M15 9l4-.4M15 12l4-.4"/></svg><span><b>墨閱</b><small>Inkread</small><span class="brief">閱讀 Markdown、圖表與數學公式，離線也能使用。</span></span><svg class="out" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4H6m10 0v10"/></svg></a><a class="repo" target="_blank" rel="noreferrer" href="https://github.com/koviankevin/audio-cutter"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 11v2m4-6v10m4-14v18m4-16v14m4-11v8m4-6v4"/></svg><span><b>音剪</b><small>Audio Cutter</small><span class="brief">剪輯、合併音檔，預聽之後再匯出。</span></span><svg class="out" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4H6m10 0v10"/></svg></a><a class="repo" target="_blank" rel="noreferrer" href="https://github.com/koviankevin/pdf-image-studio"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H4V2h2m8 0v6h6M7 18l4-5 3 3 3-2M8 9h.1"/></svg><span><b>紙間</b><small>PDF Image Studio</small><span class="brief">整理 PDF 頁面，將文件轉成圖片。</span></span><svg class="out" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4H6m10 0v10"/></svg></a><a class="repo" target="_blank" rel="noreferrer" href="https://github.com/koviankevin/ClipPocket"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h16v12q-2 5-8 7-6-2-8-7zM10 8l5 3-5 3z"/></svg><span><b>ClipPocket</b><span class="brief">在 Windows 上下載公開影片，帶著走、離線看。</span></span><svg class="out" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4H6m10 0v10"/></svg></a><a class="repo" target="_blank" rel="noreferrer" href="https://github.com/koviankevin/trace-studio"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M7 6h6v3H7zM11 12h9v3h-9zM7 18h3M17 3v5"/></svg><span><b>時跡</b><small>Trace Studio</small><span class="brief">沿著時間軸查看 Chrome Trace 的事件與關聯。</span></span><svg class="out" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4H6m10 0v10"/></svg></a><a class="repo" target="_blank" rel="noreferrer" href="https://github.com/koviankevin/tflite-explorer"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span><b>模鏡</b><small>Model Lens</small><span class="brief">探索 TFLite 與 MLIR 模型的結構及節點連線。</span></span><svg class="out" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4H6m10 0v10"/></svg></a></div></section></main>
+<footer><div class="wrap bottom"><span>© GuanHong Liu</span><a href="https://github.com/koviankevin" target="_blank" rel="noreferrer">GitHub <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="#top">回到頂端 <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a></div></footer>
+<dialog id="finder" aria-label="搜尋全站"><div class="searchbar"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.4" cy="10.4" r="7.45"/><path d="m16.2 16.2 5 5"/></svg><input type="search" autocomplete="off" aria-label="輸入關鍵字" placeholder="搜尋文章、相簿或軟體作品"><button aria-label="關閉搜尋"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><div id="status" role="status"></div><div id="results"></div></dialog>
+<script src="index-data.js"></script><script src="ui.js"></script>
 </body></html>
