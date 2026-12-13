@@ -217,3 +217,55 @@ dialog::backdrop{background:#07191794;backdrop-filter:blur(4px)}
 @media(prefers-reduced-motion:reduce){*,*:after{transition:none!important}}
 
 .trip-list{margin-top:42px}.slide:nth-child(2)>img{object-position:center 61%}
+
+/* One masthead for trips, projects and posts. */
+#nav{gap:clamp(18px,2.1vw,38px);font-size:1rem}
+#nav a{white-space:nowrap}
+@media(max-width:1100px){.hub{display:none}}
+@media(max-width:960px){
+ .burger{display:grid;width:44px;height:44px}
+ .burger[aria-expanded=false] .ic:last-child,.burger[aria-expanded=true] .ic:first-child{display:none}
+ #nav{display:none;position:absolute;top:100%;left:0;right:0;padding:8px 6vw 18px;background:var(--paper);box-shadow:0 15px 18px #12241a15;border-top:1px solid var(--border);gap:0}
+ #nav.open{display:grid}
+ #nav a{height:50px;border-bottom:1px solid var(--border);width:100%;letter-spacing:.08em}
+ #nav a:last-child{border:none}
+ #nav a:after{display:none}
+}
+.studio-feature,.portrait-page{display:grid;grid-template-columns:1fr 1.2fr;align-items:center;gap:7vw;padding-block:clamp(48px,6vw,92px)}
+.studio-feature{margin-top:clamp(48px,6vw,92px);border-top:1px solid var(--border)}
+.studio-blurb p,.portrait-page p,.daily-note p{font-size:1.0625rem;color:var(--muted);margin:18px 0 24px;line-height:1.92;max-width:31em}
+.folio-name{font-size:1rem;color:var(--clay);letter-spacing:.06em;font-weight:650;margin-bottom:14px}
+.spotlights{border-top:1px solid var(--border)}
+.spotlights:empty{display:none}
+.spotlights a{display:grid;grid-template-columns:1fr auto;width:100%;gap:3px 24px;border-bottom:1px solid var(--border);padding:18px 2px}
+.spotlights a:hover b,.spotlights a:focus-visible b{color:var(--clay)}
+.spotlights b{font:700 1.4rem/1.55 var(--serif);letter-spacing:.03em}
+.spotlights small{font:500 .9rem/1.6 system-ui;color:var(--muted)}
+.spotlights span{font-size:1rem;grid-column:1/-1;line-height:1.8;color:var(--muted)}
+.portrait-page{grid-template-columns:1fr 1fr}
+.portrait-page p a,.portrait-page figcaption a{display:inline;color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+.portrait-page img,.daily-note img{border-radius:7px;max-height:65vh}
+.portrait-page figcaption{font-size:.94rem;color:var(--muted);margin-top:14px}
+.daily-note{display:grid;align-items:center;grid-template-columns:1.3fr 1fr;gap:6vw;margin:32px 0}
+.daily-note img{aspect-ratio:1.7}
+@media(max-width:800px){
+ .studio-feature,.portrait-page,.daily-note{grid-template-columns:1fr;gap:32px}
+ .spotlights a{gap:6px 12px}
+ .daily-note img{aspect-ratio:1.55}
+ .spotlights small{font-size:.875rem}
+}
+
+@media(max-width:960px){
+ .head{gap:6px}
+ .utilities{margin:0 -6px 0 0;gap:0}
+ .find{width:44px;height:44px}
+}
+@media(max-width:370px){
+ .head .mark{width:31px}
+ .head .brand{gap:6px;font-size:19px}
+ .head{gap:0}
+ .wrap.head{width:calc(100% - 24px)}
+}
+.lead .cta-alt{background:#112d32a8;color:#fff;box-shadow:inset 0 0 0 1px #ffffff9c;margin-left:12px}
+.lead .cta-alt:hover{background:#153634}
+@media(max-width:430px){.lead .cta{gap:12px;padding-inline:16px}.lead .cta-alt{margin-left:9px}}
