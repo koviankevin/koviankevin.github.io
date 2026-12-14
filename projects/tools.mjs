@@ -38,9 +38,9 @@ export const tools = [
     tags: ['模型結構', '圖層與張量', '連接模式'],
     url: 'https://koviankevin.github.io/tflite-explorer/',
     update: {
-      publishedAt: '2026-11-16T22:58:13Z', version: 'v1.12.5',
-      revision: '6f88bce7e59d02c045a06c88127f0891836d9b73',
-      source: 'https://api.github.com/repos/koviankevin/tflite-explorer/deployments/7838757827'
+      publishedAt: '2026-12-13T01:37:32Z', version: 'v1.13.0',
+      revision: 'af5635764a8927d199871916c54e49961e470d5a',
+      source: 'https://api.github.com/repos/koviankevin/tflite-explorer/deployments/8505269431'
     }
   },
   {
