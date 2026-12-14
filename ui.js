@@ -14,34 +14,12 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&nav.classList.contains('open')){navigation(false);menu.focus()}
  if(!e.target.closest('input,textarea,[contenteditable]')&&e.key==='/'&&!document.querySelector('dialog[open]')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();startSearch()}
 });
-const home=$('.hero');
-if(home){
- const panels=$$('.slide'),controls=$$('button',home);
- let current=0,t=null;
- function slide(n){
-  current=(n+panels.length)%panels.length;
-  panels.forEach((p,i)=>{
-   p.classList.toggle('active',i===current);
-   p.inert=i!==current;
-   p.setAttribute('aria-hidden',String(i!==current));
-  });
-  $('.count span').textContent=String(current+1).padStart(2,'0');
-  $('.track>div').style.transform='translateX('+(100*current)+'%)';
-  $('#now').textContent=panels[current].getAttribute('aria-label');
- }
- controls.forEach((btn,i)=>btn.onclick=()=>slide(current+(i?1:-1)));
- home.addEventListener('keydown',e=>{
-  if(['ArrowLeft','ArrowRight'].includes(e.key)){
-   e.preventDefault();const right=e.key==='ArrowRight';slide(current+(right?1:-1));controls[+right].focus({preventScroll:true})
-  }
- });
- home.addEventListener('touchstart',e=>{t=e.touches.length===1?e.touches[0]:null},{passive:true});
- home.addEventListener('touchmove',e=>{if(e.touches.length>1)t=null},{passive:true});
- home.addEventListener('touchend',e=>{
-  if(!t||window.visualViewport?.scale>1)return;
-  const x=e.changedTouches[0].clientX-t.clientX,y=e.changedTouches[0].clientY-t.clientY;t=null;
-  if(Math.abs(x)>58&&Math.abs(x)>1.5*Math.abs(y))slide(current+(x<0?1:-1));
- },{passive:true});
+const picker=$('.year-picker');
+if(picker){
+ const summary=$('summary',picker);
+ document.addEventListener('click',e=>{if(!picker.contains(e.target)||e.target.closest('.year-links a'))picker.open=false});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape' && picker.open){picker.open=false;summary.focus()}});
+ picker.addEventListener('focusout',e=>{if(e.relatedTarget&&!picker.contains(e.relatedTarget))picker.open=false});
 }
 const normalize=x=>x.normalize('NFKC').toLocaleLowerCase().replace(/\s/g,'');
 const entries=SEARCH_INDEX.map(([title,group,link,image,terms])=>({title,group,link,image,name:normalize(title),tag:normalize(group),text:normalize(terms)}));
@@ -49,19 +27,28 @@ const siteRoot=new URL('./',document.currentScript.src);
 const absolute=path=>new URL(path,siteRoot).href;
 import(absolute('projects/tools.mjs')).then(({tools})=>{
  const feature=$('.spotlights');
+ const icons={
+  pdf:'M14 3H5v18h14V8l-5-5Zm0 0v6h5m-11 4h8m-8 4h5',
+  audio:'M3 10v4m4-9v14m5-16v18m5-14v10m4-7v4',
+  inkread:'M12 6C8 3 5 4 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14M5 9l4 1m6 0 4-1'
+ };
+ if(feature)feature.replaceChildren();
  for(const tool of tools){
   const path='projects/#project-'+tool.id;
   const words=[tool.name,tool.category,tool.english,tool.description,...tool.tags].join(' ');
   entries.push({title:tool.name,group:'軟體作品 · '+tool.category,link:path,image:'',name:normalize(tool.name),tag:normalize(tool.category),text:normalize(words)});
   if(feature && feature.childElementCount<3){
-   const item=node('a','');
-   item.href=path;
-   item.append(node('b','',tool.name),node('small','',tool.category),node('span','',tool.description));
+   const item=node('a','tool-sample'),icon=node('span','tile-icon');
+   item.href=absolute(path);
+   const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),d=document.createElementNS(ns,'path');
+   svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
+   d.setAttribute('d',icons[tool.id]||'m8 6-6 6 6 6m8-12 6 6-6 6');svg.append(d);icon.append(svg);
+   item.append(icon,node('b','',tool.name),node('small','',tool.category),node('p','',tool.description));
    feature.append(item);
   }
  }
  if(finder.open)results();
-}).catch(()=>{ /* The journal and static project list are usable offline. */ });
+}).catch(()=>{ /* Static links remain available when the catalogue cannot load. */ });
 
 function node(tag,cls,text){
  const n=document.createElement(tag);if(cls)n.className=cls;
@@ -70,8 +57,8 @@ function node(tag,cls,text){
 }
 function results(){
  const words=input.value.trim().split(/\s+|(?<=[a-z0-9])(?=\p{Script=Han})|(?<=\p{Script=Han})(?=[a-z0-9])/iu).map(normalize).filter(Boolean);
- const matches=words.length?entries.map(e=>[e,words.reduce((p,w)=>p+(e.name===w?30:e.name.includes(w)?12:e.tag.includes(w)?5:e.text.includes(w)?1:-Infinity),0)]).filter(pair=>pair[1]>0).sort((a,b)=>b[1]-a[1]).map(pair=>pair[0]):[entries[0],entries[1],entries[2],...entries.filter(e=>e.group.startsWith('軟體作品')).slice(0,2)];
- $('#status').textContent=!words.length?'推薦閱讀與作品':matches.length?'找到 '+matches.length+' 筆結果':'找不到符合的內容，試試「哈修塔特」、「布拉格」或「音剪」。';
+ const matches=words.length?entries.map(e=>[e,words.reduce((p,w)=>p+(e.name===w?30:e.name.includes(w)?12:e.tag.includes(w)?5:e.text.includes(w)?1:-Infinity),0)]).filter(pair=>pair[1]>0).sort((a,b)=>b[1]-a[1]).map(pair=>pair[0]):[...entries.filter(e=>!e.link.includes('#')&&!e.group.startsWith('軟體作品')).sort((a,b)=>b.group.replace(/^.*?([0-9]{4})/,'$1').localeCompare(a.group.replace(/^.*?([0-9]{4})/,'$1'))).slice(0,3),...entries.filter(e=>e.group.startsWith('軟體作品')).slice(0,2)];
+ $('#status').textContent=!words.length?'推薦閱讀與作品':matches.length?'找到 '+matches.length+' 筆結果':'找不到符合的內容，試試「婚禮」、「布拉格」或「音剪」。';
  const fragment=document.createDocumentFragment();
  for(const m of matches){
   const link=node('a','hit'),txt=node('span');

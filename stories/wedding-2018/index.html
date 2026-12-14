@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>我們結婚了！｜冠宏與孟潔</title>
+<meta name="theme-color" content="#f1ebe0">
+<style>
+:root{--ink:#362c26;--wine:#762e41;--gold:#986e37;--tan:#ae936e;--paper:#fffdf7;--face:"Noto Serif TC","Songti TC","PMingLiU",serif;--en:Georgia,"Times New Roman",serif;--bw:min(1230px,91vw,calc(190svh - 260px));color:var(--ink);font:16px/1.65 "Microsoft JhengHei","PingFang TC",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 47% 30%,#fffdf6a8,transparent 75%),repeating-linear-gradient(90deg,#a5814b08 0 1px,transparent 1px 3px),repeating-linear-gradient(0deg,#93714608 0 1px,transparent 1px 3px),#eee7db;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between}
+a,button,input{color:inherit;-webkit-tap-highlight-color:transparent}
+a{text-decoration:none}
+button{border:0;background:none;font:inherit;cursor:pointer;padding:0}
+button:disabled{opacity:.35;cursor:default}
+button:not(:disabled):hover,a:hover{color:var(--wine)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ae7744;outline-offset:3px}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+header,header>div,header button,.control,footer,.bar,.tools{display:flex;align-items:center}
+header,footer{width:min(91vw,1250px);margin:auto;justify-content:space-between;flex-shrink:0}
+header{height:62px;font-size:14px;color:#53463c;letter-spacing:.07em}
+header>div{gap:26px}
+header button{gap:9px;letter-spacing:inherit;height:42px}
+header .names{font:600 19px var(--face);color:var(--wine);gap:12px;letter-spacing:.15em}
+.names i{font:italic 1.1em var(--en);color:var(--gold)}
+header svg{width:19px;height:19px}
+main{margin:auto;display:grid;place-items:center;padding:8px 0 12px;width:100%}
+#book{position:relative;width:var(--bw);aspect-ratio:1.90;isolation:isolate;perspective:2700px;touch-action:pan-y pinch-zoom;container-type:inline-size;box-shadow:0 2px 0 1px #e6dbc8,0 4px #c1ac91,0 5px #f2e9da,0 7px #b4a088,0 9px 1px 2px #6d2839,0 12px 14px #38220d35,0 27px 44px #4d331320;border-radius:3px}
+#book:before{content:"";position:absolute;inset:-5px -7px -8px;background:#743042;box-shadow:inset 0 1px 2px #a8646e,0 3px 4px #3f1b1766;border-radius:7px;z-index:-2}
+#book:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 43%,#764e2310 48.45%,#49331725 49.88%,#68431c44 50%,#5738151c 50.3%,#bcac9522 51.6%,transparent 56%);pointer-events:none;z-index:4}
+.page{position:absolute;top:0;width:50%;height:100%;overflow:hidden;background:var(--paper);backface-visibility:hidden}
+.left{left:0;border-radius:3px 0 0 3px;padding:3.7cqw 4.3cqw 3.3cqw 3.75cqw;display:flex;flex-direction:column}
+.right{right:0;border-radius:0 3px 3px 0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:3.2cqw 3.15cqw 3.2cqw 3.8cqw;gap:1.5cqw}
+.page.turning{z-index:6;box-shadow:0 0 2.5cqw #53362430;pointer-events:none}
+.page.cover{padding:0}
+.left.cover{background:radial-gradient(ellipse at center,#fffefa,#fbf6e9);align-items:center;justify-content:center;text-align:center}
+.left.cover:after,.left.cover:before{position:absolute;content:"";inset:2.25cqw;border:1px solid #c7ac7c;pointer-events:none}
+.left.cover:before{inset:2.65cqw;border-color:#d5bc8b85}
+.seal{width:15cqw;height:auto;stroke:var(--gold);stroke-width:1.3;margin-bottom:1.6cqw}
+.cover time{font:normal 1.36cqw var(--en);letter-spacing:.27em;color:#875e32;margin-left:.2em}
+h1,h2{font-family:var(--face);font-weight:600;color:var(--wine);text-wrap:balance}
+h1{font-size:4.02cqw;letter-spacing:.1em;line-height:1.45;margin:1.2cqw 0 1.4cqw .7em}
+.cover .dedication{margin:0;max-width:32cqw;font:normal 1.62cqw/2.08 var(--face);letter-spacing:.085em;text-wrap:balance}
+.start{font-size:1.32cqw;letter-spacing:.14em;color:var(--wine);border-bottom:1px solid #a06366;margin-top:3.5cqw;padding:.6cqw 0;display:flex;align-items:center;gap:1.4cqw}
+.start svg{width:2.6cqw;transition:transform .3s}
+.start:hover svg{transform:translateX(4px)}
+.kicker{display:flex;align-items:center;color:#825832;font-size:1.35cqw;letter-spacing:.17em}
+.kicker time{font:normal 1.28cqw var(--en);letter-spacing:.09em}
+.kicker span{display:block;width:3.3cqw;height:1px;background:#c8a87b;margin:0 1.18cqw}
+h2{font-size:2.86cqw;letter-spacing:.045em;line-height:1.4;margin:1.4cqw 0 1.1cqw}
+.words{font:normal 1.61cqw/1.91 var(--face);letter-spacing:.03em;color:#3e332b;text-wrap:pretty}
+.words p{margin:0 0 .66em}
+.words p:last-child{margin:0}
+.strip{margin-top:2.2cqw;display:flex;flex:1;gap:.75cqw;align-items:stretch;min-height:0;max-height:25cqw}
+.shot{display:block;position:relative;overflow:hidden;cursor:zoom-in;min-width:0;min-height:0}
+.strip .shot{flex:1}
+.shot img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 42%;transition:transform .6s}
+.shot:after{content:"＋";position:absolute;bottom:10px;right:10px;background:#30191aaa;color:white;line-height:28px;width:28px;height:28px;border-radius:50%;opacity:0;transition:opacity .25s}
+.shot:is(:hover,:focus-visible):after{opacity:1}
+.shot:hover img{transform:scale(1.025)}
+.right .shot{width:100%;aspect-ratio:var(--ratio);max-height:95%}
+.right .shot img,.strip.solo img{object-fit:contain;object-position:center}
+.right.cover .shot{width:100%;height:100%;max-height:none;aspect-ratio:auto}
+.right.cover img{object-fit:cover;object-position:52% 48%}
+.caption{font:normal 1.32cqw/1.5 var(--face);letter-spacing:.12em;color:#6a5543;max-width:88%;text-align:center}
+.folio{font:italic 1.1cqw var(--en);position:absolute;bottom:1.2cqw;color:#946938}
+.left .folio{left:3.75cqw}
+.right .folio{right:3.15cqw}
+footer{height:78px;padding-top:8px;gap:18px}
+#position{font-family:var(--face);color:#604839;letter-spacing:.08em}
+.control{gap:20px;justify-content:flex-end}
+.control input{width:clamp(140px,21vw,325px);accent-color:var(--wine);cursor:pointer;height:4px}
+.round{border:1px solid #ad9479;border-radius:50%;display:grid;place-items:center;width:40px;height:40px;flex-shrink:0}
+.round:hover:enabled{background:#f8f6ef}
+.round svg{width:21px;height:21px}
+#counter{font:normal 16px var(--en);letter-spacing:.08em;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:67px}
+dialog{border:none;padding:0;background:#fffcf6;color:var(--ink);max-width:94vw;max-height:91dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#221b17ab;backdrop-filter:blur(5px)}
+body:has(dialog[open]){overflow:hidden}
+#toc{width:min(760px,92vw)}
+.bar{justify-content:space-between;padding:14px 22px;position:sticky;top:0;z-index:2;background:#fffcf6;border-bottom:1px solid #dcccb4;color:var(--wine);font:600 21px var(--face)}
+#list{padding:8px 24px 22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+#list button{display:flex;gap:12px;align-items:center;text-align:left;padding:14px 0;border-bottom:1px solid #e8ded0;line-height:1.5;font-size:15px}
+#list img{width:70px;height:55px;object-fit:cover}
+#list button[aria-current]{color:var(--wine);font-weight:bold}
+#list button[aria-current] img{outline:2px solid var(--wine);outline-offset:2px}
+#list small{display:block;color:#905b39;font-size:12px;letter-spacing:.09em;margin-bottom:3px}
+#viewer{max-height:none;max-width:none;width:100%;height:100dvh;color:#fff;background:#191514;touch-action:pan-y pinch-zoom}
+#viewer[open]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:62px minmax(0,1fr) auto;overflow:hidden}
+#viewer .stage{min-width:0}
+#viewer .tools{justify-content:space-between;padding:0 4vw}
+#viewer .round{border-color:#e7d7bc}
+#viewer .round:not(:hover){color:white}
+#viewer button:not(.round){color:white;border-bottom:1px solid #b79874}
+#viewer .stage{display:flex;justify-content:space-between;align-items:center;min-height:0;padding:0 2.8vw;gap:3vw}
+#large{object-fit:contain;min-width:0;flex:1;height:100%}
+#vtext{text-align:center;line-height:1.6;padding:16px 24px 20px;letter-spacing:.06em}
+#vcount{font:normal 16px var(--en);letter-spacing:.12em}
+@media (min-width:941px) and (min-height:581px){
+:root{--bw:min(1230px,91vw,calc(190svh - 312px))}
+}
+@media (max-width:940px),(max-height:580px) {
+:root{--bw:min(92vw,830px)}
+.left{padding-top:3.35cqw}
+.words{font-size:max(14px,1.72cqw);line-height:1.7}
+.kicker,.caption,.start{font-size:14px}
+.kicker time,.cover time{font-size:13px}
+.folio{font-size:11px}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+:root{--bw:min(92vw,580px)}
+body{justify-content:flex-start}
+header{height:55px;margin:0 auto}
+header .names{font-size:16px;gap:6px;letter-spacing:.06em}
+header>div{gap:14px}
+header button{gap:6px}
+main{margin:auto;padding:6px 0 23px}
+#book{aspect-ratio:auto;display:flex;flex-direction:column}
+#book:after{display:none}
+#book:before{inset:-3px -4px -6px}
+.page{position:relative;width:100%;height:auto;border-radius:0}
+.right{order:-1;gap:0;padding:4cqw 4cqw 0}
+.right .shot{aspect-ratio:auto;height:clamp(180px,57cqw,34svh);width:100%}
+.right.cover .shot{aspect-ratio:1.5;height:auto}
+.left{padding:5cqw 6cqw 6cqw}
+.left.cover{padding:7cqw 4cqw 6cqw}
+.left.cover:after{inset:2.25cqw}
+.left.cover:before{inset:3cqw}
+h1{font-size:8.5cqw;margin:1.5cqw 0 1.5cqw .7em}
+.seal{width:27cqw;margin-bottom:2.5cqw}
+.cover .dedication{font-size:max(15px,3.9cqw);line-height:1.85;max-width:79cqw;letter-spacing:.03em}
+.start{padding:1.6cqw;margin:2.6cqw 0 0;gap:3cqw}
+.start svg{width:6cqw}
+h2{font-size:clamp(21px,6cqw,31px);margin:2.2cqw 0 2cqw}
+.caption,.folio{display:none}
+.kicker{font-size:13px}
+.words{font-size:clamp(16px,4.25cqw,19px);line-height:1.8}
+.words p{margin-bottom:.5em}
+.strip{margin-top:4cqw;flex:auto;height:26cqw;max-height:150px;gap:1.2cqw}
+.strip.solo{height:42cqw;max-height:240px}
+footer{position:sticky;bottom:0;width:100%;margin:0;z-index:10;background:#f4eee3f7;padding:8px 5vw max(8px,env(safe-area-inset-bottom));height:auto;box-shadow:0 -1px 6px #4128130c}
+#position{display:none}
+.control{width:100%;gap:14px;justify-content:center}
+.control input{flex:1;min-width:60px;max-width:300px}
+#list{grid-template-columns:1fr}
+#viewer .stage{padding:0;position:relative}
+#viewer .stage button{position:absolute;z-index:1;background:#38282180;bottom:0}
+#viewer .stage button:first-child{left:12px}
+#viewer .stage button:last-child{right:12px}
+#viewer .stage button:hover{color:white}
+#viewer{grid-template-rows:56px minmax(0,1fr) auto}
+#vtext{font-size:14px;padding:10px 15px 18px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head>
+
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+ <path id="chev" d="m9 5 7 7-7 7"/>
+ <path id="cross" d="m5 5 14 14M19 5 5 19"/>
+ <g id="twig">
+ <path d="M82 76Q45 79 14 38M52 71Q35 58 31 39M37 61Q27 59 17 58M63 74Q43 69 35 78"/>
+ <path d="M17 43Q5 39 5 23Q18 27 17 43ZM23 48Q13 33 22 23Q27 35 23 48ZM31 43Q26 27 32 19Q40 30 31 43ZM40 59Q36 47 43 41Q48 53 40 59ZM53 70Q43 63 50 54Q58 61 53 70ZM21 58Q12 61 3 50Q16 48 21 58ZM40 63Q25 62 16 69Q32 72 40 63ZM39 76Q26 73 22 81Q32 86 39 76ZM61 74Q48 75 44 86Q59 84 61 74Z" fill="currentColor" fill-opacity=".12"/>
+ <circle cx="18" cy="17" r="2.2"/><circle cx="11" cy="13" r="1.9"/><circle cx="9" cy="19" r="1.4"/>
+ </g>
+</defs></svg>
+<header>
+<button class="names" id="home" aria-label="回到封面">冠宏 <i>&amp;</i> 孟潔</button>
+<div><a href="../../index.html">個人首頁</a><button id="menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h12"/></svg>目錄</button></div>
+</header>
+<main>
+<div id="book" aria-label="婚禮相簿" role="region"></div>
+</main>
+<footer>
+<span id="position" aria-live="polite"></span>
+<div class="control">
+<button class="round" id="prev" aria-label="上一頁"><svg viewBox="0 0 24 24"><use href="#chev" transform="rotate(180 12 12)"/></svg></button>
+<input type="range" min="1" value="1" aria-label="翻到指定頁">
+<span id="counter"></span>
+<button class="round" id="next" aria-label="下一頁"><svg viewBox="0 0 24 24"><use href="#chev"/></svg></button>
+</div>
+</footer>
+<dialog id="toc" aria-label="相簿目錄">
+<div class="bar">相簿目錄<button class="round" aria-label="關閉目錄"><svg viewBox="0 0 24 24"><use href="#cross"/></svg></button></div>
+<div id="list"></div>
+</dialog>
+<dialog id="viewer" aria-label="放大照片">
+<div class="tools"><span id="vcount"></span><button id="goPhoto">回到這一頁</button><button id="dismiss" class="round" aria-label="關閉照片"><svg viewBox="0 0 24 24"><use href="#cross"/></svg></button></div>
+<div class="stage">
+<button id="older" class="round" aria-label="上一張照片"><svg viewBox="0 0 24 24"><use href="#chev" transform="rotate(180 12 12)"/></svg></button>
+<img id="large" alt="">
+<button id="newer" class="round" aria-label="下一張照片"><svg viewBox="0 0 24 24"><use href="#chev"/></svg></button>
+</div>
+<div id="vtext" aria-live="polite"></div></dialog>
+<template id="seal"><svg class="seal" viewBox="0 0 164 91" aria-hidden="true">
+<use href="#twig"/><use href="#twig" transform="translate(164 0) scale(-1 1)"/>
+<g stroke-width="1.55">
+<circle cx="72" cy="41" r="20.5"/><circle cx="92" cy="41" r="20.5"/>
+<path d="M65 14 68 10H76L79 14 72 20Z M66 14H78M72 11V19M84 3V10M91 8L88 12M58 8L61 12"/>
+</g></svg></template>
+<script>
+(()=>{
+'use strict';
+const pages=[["封面","2018.10.20","我們結婚了！","從相遇到相識，相戀到結婚，我們會牽著彼此的手，繼續走下去。",[["r242","白拱橋前，冠宏和孟潔",1.498]]],["婚紗","2018.03.26","把海風穿在身上","選了婚紗基地，兩個人還是想拍一組有大自然的照片。於是，白浪、沙灘和堤岸邊的大石頭，都成了這套藍色禮服的背景。",[["b10","岩岸邊的藍色裙襬",1.5],["b1","海風吹起長裙",0.667],["b4","沙灘上背起新娘",0.667],["b8","海邊的礁石",0.667]]],["婚紗","2018.03.26","白紗與花窗","從海邊換到白色的小教堂，裙襬一路鋪到台階上。再靠近一點，畫面裡只剩兩雙手和兩枚戒指。",[["b25","教堂前的台階",1.5],["b23","白色廊柱旁",0.667],["b33","牽在一起的手",0.667],["b18","紫色花束之間",1.501]]],["婚紗","2018.03.26","白色小車，紅色電話亭","一扇車門、一扇小窗。剛才還穿著白紗倚在車邊，換上淡紫色的禮服，就一起擠進紅色電話亭。",[["b26","白色禮車前的合照",1.5],["b29","在車窗邊靠近",1.5],["b38","電話亭裡看鏡頭",0.667]]],["婚紗","2018.03.26","在花園裡坐一會兒","長椅上的兩個人先是並肩坐著，後來換成背靠背。轉到圍籬前，紫色裙襬就成了現成的枕頭。",[["b44","綠蔭下的長椅",1.501],["b43","花園裡並肩坐著",1.5],["b47","躺在裙襬上",1.5],["b48","紅花底下",1.5]]],["婚紗","2018.03.26","鏡子裡的兩對新人","換上深紅色禮服和黑色領結，把鏡子裡的我們也一起拍進來。從梳妝鏡、整面書架，一路拍到石階。",[["b52","梳妝鏡裡的倒影",1.501],["b60","書架前的合照",1.501],["b50","紅裙與落地窗",0.667],["b57","石柱間的兩人",0.667]]],["文定","2018.05.05","把戒指戴上","孟潔坐在紅色的圓凳上，伸出手。攝影師把鏡頭拉近，畫面裡只剩兩雙手，和一枚還沒戴好的戒指。",[["e18","戴上訂婚戒指",1.501],["e17","交換戒指",0.667]]],["文定","2018.05.05","從紅裙到水藍色","文定這天，先穿紅色。進了宴會廳，孟潔又換上水藍色的禮服。裙襬一攤開，兩個人站在一起，幾乎就把畫面填滿了。",[["e42","文定宴前的合照",1.501],["e57","換上水藍色禮服",1.501],["e64","藍色裙襬",0.667]]],["婚禮","2018.10.20","婚禮的早晨","白紗掛在窗前，裙襬鋪滿了地毯。婚鞋、蘋果、甜甜的喜糖，還有伴娘費心準備的闖關題目，都已經就位。",[["r713","窗前的白紗",1.502],["r2","一雙白色婚鞋",1.502],["r0","喜糖",1.502]]],["婚禮","2018.10.20","窗前的一家人","爸媽先在窗前留影。等孟潔別好頭紗、換上白紗，再回到同一面窗前，這一次，三個人把手疊在一起。",[["r55","三個人的手疊在一起",1.502],["r33","爸媽在窗前",0.666],["r45","等待迎娶",0.666]]],["婚禮","2018.10.20","門終於開了","門一打開，冠宏抱著粉色捧花走進房間。隔著白紗看見彼此，這才輪到兩個人面對面說話。",[["r144","兩人和捧花的黑白合影",1.502],["r142","門開了",1.502],["r143","在新娘面前蹲下",1.502]]],["婚禮","2018.10.20","出門前，再看一眼","向爸媽鞠躬，聽他們說話，然後一起把頭紗蓋好。¶從這扇門走出去以前，還有一個擁抱，一雙捨不得鬆開的手。",[["r154","向爸媽行禮",1.502],["r155","窗邊的爸媽",1.502],["r165","一起蓋上頭紗",1.502]]],["婚禮","2018.10.20","揭開頭紗","先並肩坐好，轉過身，把白紗輕輕掀開。攝影師把這幾秒鐘拍成了一串照片。接著是湯圓，這次輪到我們餵彼此吃。",[["r208","並肩坐好",1.502],["r210","輕輕掀開頭紗",1.502],["r211","額頭上的吻",1.502],["r215","一起吃湯圓",1.502]]],["婚禮","2018.10.20","白拱橋前","宴客以前，我們到公園拍照。孟潔坐在草地上，把白紗的裙襬鋪開。我也挨著她坐下來。¶後來挑相簿封面，選的就是那天在白拱橋前拍的照片。",[["r258","草地上的合影",1.498],["r246","坐在草地上的新娘",1.498]]],["婚禮","2018.10.20","捧花上的戒指","婚禮當天的捧花裡，藏著兩枚戒指。賓客陸續來到會場，進場前，攝影師又在窗邊拍了幾張白紗。",[["r278","藏在花瓣間的戒指",1.502],["r276","一束粉紅和白色的花",1.502],["r294","低頭看捧花",0.668],["r297","窗邊的白紗",0.668]]],["婚禮","2018.10.20","再一次進場","第一次進場是白紗，第二次換了紅裙。進場前，攝影師在窗邊替我們留了一張合照。下一張，兩個人已經一起站在台上了。",[["r523","台上的兩個人",1.498],["r465","再次進場前",0.666]]],["尾聲","2018.10.20","一家人","送客的背景板前，孟潔換上深藍色禮服。先是兩個人靠在一起，回頭再拍一張。¶這次換爸爸媽媽也一起站進來，拍一張兩家人的合照。",[["r706","兩家人一起留下合照",1.502],["r644","深藍色的裙襬",1.502],["r705","背靠背的兩個人",1.502]]]];
+const images={};
+const $=id=>document.getElementById(id),book=$('book'),toc=$('toc'),viewer=$('viewer'),slider=document.querySelector('input');
+const url=id=>images[id]||'img/'+id+'.webp';
+const seq=pages.flatMap((p,i)=>p[4].map(s=>[...s,i]));
+const mobile=matchMedia('(max-width:760px),(max-aspect-ratio:4/5)');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)');
+const pad=n=>String(n).padStart(2,'0');
+slider.max=pages.length;
+let page=-1,photo=0,anim=[],navBuilt=false;
+function elem(tag,cls,content){
+ const x=document.createElement(tag);
+ if(cls)x.className=cls;
+ if(content!==undefined)x.textContent=content;
+ return x;
+}
+function imageBtn([id,cap,ratio]){
+ const b=elem('button','shot'),im=new Image();
+ b.setAttribute('aria-label','放大照片，'+cap);
+ im.alt=cap; im.src=url(id);
+ b.style.setProperty('--ratio',ratio);
+ b.dataset.idx=seq.findIndex(s=>s[0]===id);
+ b.append(im);
+ return b;
+}
+function sheet(n){
+ const [section,date,title,body,shots]=pages[n];
+ const left=elem('section','left page'),right=elem('div','right page');
+ right.append(imageBtn(shots[0]));
+ if(n===0){
+  left.classList.add('cover');right.classList.add('cover');
+  const start=elem('button','start','開始翻閱');
+  start.insertAdjacentHTML('beforeend','<svg viewBox="0 0 34 14" aria-hidden="true"><path d="M1 7H32L26 1M32 7 26 13"/></svg>');
+  const preface=elem('p','dedication');
+  const cut=body.indexOf('我們會');
+  preface.append(body.slice(0,cut),elem('br'),body.slice(cut));
+  left.append($('seal').content.cloneNode(true),elem('time','',date.replaceAll('.',' . ')),elem('h1','',title),preface,start);
+ } else {
+  const kicker=elem('div','kicker',section),copy=elem('div','words');
+  kicker.append(elem('span'),elem('time','',date));
+  body.split('¶').forEach(x=>copy.append(elem('p','',x)));
+  left.append(kicker,elem('h2','',title),copy);
+  const strip=elem('div','strip'+(shots.length===2?' solo':''));
+  for(const shot of shots.slice(1))strip.append(imageBtn(shot));
+  left.append(strip,elem('span','folio',pad(2*n-1)));
+  right.append(elem('div','caption',shots[0][1]),elem('span','folio',pad(2*n)));
+ }
+ return [left,right];
+}
+function stop(){
+ anim.forEach(x=>x.cancel());anim=[];
+ book.querySelectorAll('.turning').forEach(x=>x.remove());
+}
+function turn(old,newSheets,dir){
+ const out=old[dir===1?1:0],inPage=newSheets[dir===1?0:1];
+ const under=old[dir===1?0:1];
+ for(let s of [under,out]){s.classList.add('turning');s.inert=true;book.append(s)}
+ under.style.zIndex=5;
+ inPage.style.zIndex='7';
+ out.style.transformOrigin=dir===1?'left center':'right center';
+ inPage.style.transformOrigin=dir===1?'right center':'left center';
+ const opts={duration:655,fill:'both',easing:'cubic-bezier(.29,.07,.22,1)'};
+ const leaf=(el,a,b)=>el.animate([{transform:'rotateY('+a+'deg)',filter:'brightness(1)'},{filter:'brightness(.84)',offset:.5},{transform:'rotateY('+b+'deg)',filter:'brightness(1)'}],opts);
+ const first=leaf(out,0,-180*dir),second=leaf(inPage,180*dir,0);
+ anim=[first,second];
+ second.onfinish=()=>{inPage.style.zIndex='';stop()};
+}
+function go(to,animate=true){
+ const n=Math.min(pages.length-1,Math.max(0,to));
+ if(page===n)return;
+ const previous=page;
+ stop();
+ const old=[...book.children],fresh=sheet(n);
+ old.forEach(el=>el.style.zIndex='');
+ book.replaceChildren(...fresh);
+ if(previous>=0&&animate&&!reduce.matches){
+  if(!mobile.matches)turn(old,fresh,Math.sign(n-previous));
+  else book.animate([{opacity:.55,transform:'translateX('+(n>previous?12:-12)+'px)'},{opacity:1,transform:'none'}],{duration:230});
+ }
+ page=n;slider.value=n+1;
+ $('prev').disabled=n===0;$('next').disabled=n===pages.length-1;
+ $('position').textContent=n===0?'封面　·　2018.10.20':pages[n][0]+'　·　'+pages[n][2];
+ $('counter').textContent=pad(n+1)+' / '+pad(pages.length);
+ slider.setAttribute('aria-valuetext', (n+1)+'，'+pages[n][2]);
+ if(previous>=0&&mobile.matches)window.scrollTo(0,0);
+ if(previous>=0){try{history.replaceState(null,'','#page'+(n+1))}catch{}}
+ if(pages[n+1]){const im=new Image();im.src=url(pages[n+1][4][0][0])}
+}
+function enlarge(n){
+ photo=(n+seq.length)%seq.length;
+ const [id,cap]=seq[photo];
+ $('large').src=url(id);$('large').alt=cap;
+ $('vtext').textContent=cap;$('vcount').textContent=pad(photo+1)+' / '+seq.length;
+ if(!viewer.open)viewer.showModal();
+}
+function contents(){
+ if(!navBuilt){
+  pages.forEach(([section,date,title,text,shots],i)=>{
+   const b=elem('button'),im=new Image(),label=elem('span');
+   im.alt='';im.loading='lazy';im.src=url(shots[0][0]);
+   label.append(elem('small','',pad(i+1)+'　'+section),document.createTextNode(title));
+   b.append(im,label);b.onclick=()=>{toc.close();go(i)};
+   $('list').append(b);
+  });
+  navBuilt=true;
+ }
+ [...$('list').children].forEach((b,i)=>{if(page===i)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ toc.showModal();$('list').children[page].scrollIntoView({block:'center'});
+}
+$('menu').onclick=contents;
+$('home').onclick=()=>go(0);
+$('prev').onclick=()=>go(page-1);
+$('next').onclick=()=>go(page+1);
+slider.oninput=()=>go(+slider.value-1,false);
+$('dismiss').onclick=()=>viewer.close();
+$('goPhoto').onclick=()=>{viewer.close();go(seq[photo][3])};
+$('older').onclick=()=>enlarge(photo-1);
+$('newer').onclick=()=>enlarge(photo+1);
+toc.querySelector('.round').onclick=()=>toc.close();
+toc.onclick=e=>{if(e.target===toc&&e.target.getBoundingClientRect){const b=toc.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)toc.close()}};
+book.onclick=e=>{
+ const btn=e.target.closest('.shot');
+ if(btn){enlarge(+btn.dataset.idx);return}
+ if(e.target.closest('.start')||page===0){go(page+1);return}
+ if(window.getSelection().toString())return;
+ go(page+(e.clientX<book.getBoundingClientRect().left+book.clientWidth/2?-1:1))
+};
+window.addEventListener('keydown',e=>{
+ if(toc.open||e.ctrlKey||e.altKey||e.metaKey||e.target===slider)return;
+ const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+ if(d){e.preventDefault();if(viewer.open)enlarge(photo+d);else go(page+d)}
+ if(!viewer.open&&['Home','End'].includes(e.key)){e.preventDefault();go(e.key==='Home'?0:pages.length-1)}
+});
+for(const el of [book,viewer]){
+ let p=null,skipUntil=0;
+ el.addEventListener('touchstart',e=>{p=e.touches.length===1?e.touches[0]:null},{passive:true});
+ el.addEventListener('touchmove',e=>{if(e.touches.length!==1)p=null},{passive:true});
+ el.addEventListener('touchend',e=>{
+  if(!p||window.visualViewport?.scale>1)return;
+  const dx=e.changedTouches[0].clientX-p.clientX,dy=e.changedTouches[0].clientY-p.clientY;p=null;
+  if(Math.abs(dx)>54&&Math.abs(dx)>Math.abs(dy)*1.45){skipUntil=performance.now()+260;const d=dx<0?1:-1;if(el===book)go(page+d);else enlarge(photo+d)}
+ },{passive:true});
+ el.addEventListener('click',e=>{if(performance.now()<skipUntil){e.preventDefault();e.stopImmediatePropagation()}},true);
+}
+mobile.addEventListener('change',()=>{stop();book.querySelectorAll('.page').forEach(el=>el.style.zIndex='')});
+go(Number(/^#page(\d+)$/.exec(location.hash)?.[1]||1)-1,false);
+})();
+</script>
+</body></html>

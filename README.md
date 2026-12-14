@@ -1,2 +1,2 @@
 # koviankevin.github.io
-GuanHong Liu 的旅行手記與軟體作品
+GuanHong Liu 的旅行、生活與軟體作品
