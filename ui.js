@@ -21,7 +21,7 @@ if(picker){
  document.addEventListener('keydown',e=>{if(e.key==='Escape' && picker.open){picker.open=false;summary.focus()}});
  picker.addEventListener('focusout',e=>{if(e.relatedTarget&&!picker.contains(e.relatedTarget))picker.open=false});
 }
-const normalize=x=>x.normalize('NFKC').toLocaleLowerCase().replace(/\s/g,'');
+const normalize=x=>x.normalize('NFKC').toLowerCase().replaceAll('臺','台').replaceAll('12強','十二強').replace(/\s/g,'');
 const entries=SEARCH_INDEX.map(([title,group,link,image,terms])=>({title,group,link,image,name:normalize(title),tag:normalize(group),text:normalize(terms)}));
 const siteRoot=new URL('./',document.currentScript.src);
 const absolute=path=>new URL(path,siteRoot).href;
@@ -55,9 +55,29 @@ function node(tag,cls,text){
  if(text)n.textContent=text;
  return n;
 }
+function grouped(words){
+ const books=new Map();
+ for(const row of entries){
+  const url=row.link.startsWith('projects/')?row.link:row.link.split('#')[0];
+  if(!books.has(url))books.set(url,{main:row,parts:[]});
+  const book=books.get(url);
+  if(row.link===url)book.main=row;
+  else book.parts.push(row);
+ }
+ const score=(row,w)=>row.name===w?30:row.name.includes(w)?12:row.tag.includes(w)?5:row.text.includes(w)?2:0;
+ const found=[];
+ for(const {main,parts} of books.values()){
+  const strengths=words.map(w=>Math.max(score(main,w),...parts.map(r=>score(r,w))));
+  if(!strengths.every(Boolean))continue;
+  const focus=words.filter(w=>!main.name.includes(w)&&!main.tag.includes(w));
+  const hits=parts.filter(r=>(focus.length?focus:words).every(w=>score(r,w)));
+  found.push({...main,hits,rank:strengths.reduce((a,b)=>a+b,0)});
+ }
+ return found.sort((a,b)=>b.rank-a.rank);
+}
 function results(){
- const words=input.value.trim().split(/\s+|(?<=[a-z0-9])(?=\p{Script=Han})|(?<=\p{Script=Han})(?=[a-z0-9])/iu).map(normalize).filter(Boolean);
- const matches=words.length?entries.map(e=>[e,words.reduce((p,w)=>p+(e.name===w?30:e.name.includes(w)?12:e.tag.includes(w)?5:e.text.includes(w)?1:-Infinity),0)]).filter(pair=>pair[1]>0).sort((a,b)=>b[1]-a[1]).map(pair=>pair[0]):[...entries.filter(e=>!e.link.includes('#')&&!e.group.startsWith('軟體作品')).sort((a,b)=>b.group.replace(/^.*?([0-9]{4})/,'$1').localeCompare(a.group.replace(/^.*?([0-9]{4})/,'$1'))).slice(0,3),...entries.filter(e=>e.group.startsWith('軟體作品')).slice(0,2)];
+ const words=input.value.normalize('NFKC').replace(/12\s*強/g,'十二強').trim().split(/\s+|(?<=[a-z0-9])(?=\p{Script=Han})|(?<=\p{Script=Han})(?=[a-z0-9])/iu).map(normalize).filter(Boolean);
+ const matches=words.length?grouped(words):[...entries.filter(e=>!e.link.includes('#')&&!e.group.startsWith('軟體作品')).sort((a,b)=>b.group.replace(/^.*?([0-9]{4})/,'$1').localeCompare(a.group.replace(/^.*?([0-9]{4})/,'$1'))).slice(0,3),...entries.filter(e=>e.group.startsWith('軟體作品')).slice(0,2)];
  $('#status').textContent=!words.length?'推薦閱讀與作品':matches.length?'找到 '+matches.length+' 筆結果':'找不到符合的內容，試試「婚禮」、「布拉格」或「音剪」。';
  const fragment=document.createDocumentFragment();
  for(const m of matches){
@@ -66,7 +86,17 @@ function results(){
   if(m.image){const image=new Image();image.alt='';image.loading='lazy';image.src=absolute(m.image);link.append(image)}
   else{const icon=node('span','symbol','〈/〉');link.append(icon);if(/^https?:/.test(m.link)){link.target='_blank';link.rel='noopener noreferrer'}}
   txt.append(node('small','',m.group),node('b','',m.title));
-  link.append(txt,$('.bottom a .ic').cloneNode(true));fragment.append(link)
+  link.append(txt,$('.bottom a .ic').cloneNode(true));fragment.append(link);
+  if(m.hits?.length){
+   const parts=node('details','hit-parts');
+   parts.append(node('summary','',m.hits.length+' 個相符段落'));
+   for(const h of m.hits){
+    const item=node('a'),num=h.link.split('#').pop().replace(/^(day|d|page)/,'');
+    const label=h.link.includes('#page')?'第 '+num+' 頁':h.group.match(/\d{4}\.\d\d\.\d\d/)?.[0]||'第 '+num+' 天';
+    item.href=absolute(h.link);item.append(node('small','',label),node('span','',h.title));parts.append(item);
+   }
+   fragment.append(parts);
+  }
  }
  $('#results').replaceChildren(fragment);finder.scrollTop=0
 }

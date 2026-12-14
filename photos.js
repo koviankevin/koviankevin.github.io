@@ -1,7 +1,10 @@
 (() => {
   const viewer=document.getElementById('photo-view')
   if (!viewer || !viewer.showModal) return
-  const shots=[...document.querySelectorAll('.travel-story .open-shot')]
+  const links=[...document.querySelectorAll('.travel-story .open-shot,.essay .open-shot')]
+  const shots=links.filter((link,i)=>links.findIndex(a=>a.href===link.href)===i)
+  if(!shots.length)return
+  let origin
   const image=viewer.querySelector('img')
   const caption=viewer.querySelector('figcaption')
   const counter=viewer.querySelector('span')
@@ -15,12 +18,13 @@
     counter.textContent=(current+1)+' / '+shots.length
     if (!viewer.open) viewer.showModal()
   }
-  shots.forEach((shot,i)=>{
+  links.forEach(shot=>{
     shot.setAttribute('aria-haspopup','dialog')
     shot.addEventListener('click',e=>{
       if(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
       e.preventDefault()
-      show(i)
+      origin=shot
+      show(shots.findIndex(a=>a.href===shot.href))
     })
   })
   viewer.querySelector('.photo-close').onclick=()=>viewer.close()
@@ -33,7 +37,9 @@
       show(current+(e.key==='ArrowLeft'?-1:1))
     }
   })
+  viewer.addEventListener('close',()=>{origin?.focus({preventScroll:true});image.removeAttribute('src')})
   let start
+  image.addEventListener('touchcancel',()=>{start=null})
   image.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true})
   image.addEventListener('touchmove',e=>{if(e.touches.length>1)start=null},{passive:true})
   image.addEventListener('touchend',e=>{
