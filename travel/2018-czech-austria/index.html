@@ -159,6 +159,54 @@ input[type=checkbox]{accent-color:var(--sea);width:20px;height:20px}
 @media(max-width:370px){#menu span{position:absolute;clip-path:inset(100%)}.scene .dash{width:7px}.switch{gap:4px}.cover-in p{font-size:16px}.brand{gap:5px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{header,aside,.switch,.zoom span,.read,.sources,.up{display:none}.layout{display:block;width:auto}.cover{height:85vh;break-after:page;print-color-adjust:exact}.prose{font-size:12pt}article{padding:20px 0;break-before:page}.photos,.journey,h3{break-inside:avoid}h3{break-after:avoid}.photos{margin:20px 0}}
+
+/* 分日扉頁與手記。沿用全文、原封面和文章錨點。 */
+.day-intro{display:grid;grid-template-columns:43% minmax(0,1fr);background:#153f3d;isolation:isolate}
+.day-intro .opening{container-type:inline-size;display:flex;flex-direction:column;justify-content:center;position:relative;isolation:isolate;padding:clamp(22px,2.5vw,42px) clamp(20px,2.4vw,40px) clamp(40px,4.4vw,72px);color:#fffdf7;min-width:0;background:linear-gradient(145deg,#205653,#113736)}
+.day-intro .ridge{position:absolute;inset:auto 0 0;width:100%;height:22%;z-index:-1;pointer-events:none;color:#a2d0bf}
+.day-intro .kicker{gap:clamp(9px,1.15vw,17px);color:#f4d8a9;letter-spacing:.08em;font:600 .93rem/1.4 var(--roman);font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap}
+.day-intro .kicker i{width:clamp(20px,2.1vw,36px);background:currentColor;opacity:.68}
+.day-intro h2{margin:.42em 0 .14em;font-size:clamp(2.1rem,3.2vw,3.3rem);letter-spacing:.055em;line-height:1.32;text-wrap:balance;overflow-wrap:anywhere}
+.day-intro .place{color:#d3e7df;font-size:clamp(1.08rem,1.48vw,1.36rem);letter-spacing:.02em;overflow-wrap:anywhere;text-wrap:balance}
+.day-intro .photos{margin:0;align-self:center;min-width:0}
+.day-intro .zoom:focus-visible{outline-offset:-5px}
+.day-intro .journey{grid-column:1/-1;margin:0;background:#eaf1ec;padding:clamp(15px,1.55vw,22px) clamp(20px,2.4vw,40px);border:0}
+.day-intro .journey li{color:var(--ink);line-height:1.65;gap:1em;text-wrap:pretty}
+.day-intro .journey b{font-size:.94rem;letter-spacing:.04em}
+.quiet-night .day-intro .journey{background:#203936}
+.day-divider{display:flex;align-items:center;justify-content:center;gap:.62em;margin:clamp(32px,3.3vw,48px) 0 clamp(24px,2.5vw,36px);font:600 .94rem/1.5 var(--serif);letter-spacing:.18em;color:var(--red);background:linear-gradient(var(--rule),var(--rule)) center/100% 1px no-repeat}
+.day-divider::after{content:attr(aria-label);background:var(--paper);padding-right:1.38em;padding-left:.62em;margin-left:-.62em}
+.day-divider svg{box-sizing:content-box;padding-left:1.55em;background:var(--paper);height:1.65em;width:1.38em}
+@media(max-width:700px){
+ .day-intro{grid-template-columns:minmax(0,1fr)}
+ .day-intro .opening{padding:22px 6% 32px}
+ .day-intro .kicker{font-size:.875rem;gap:12px}
+ .day-intro .kicker i{width:30px}
+ .day-intro h2{font-size:clamp(1.9rem,8vw,2.4rem);margin:.32em 0 .1em}
+ .day-intro .place{font-size:1.05rem}
+ .day-intro .ridge{height:24%;max-height:42px}
+ .day-intro .journey{padding:15px 6%}
+ .day-intro .journey li{gap:.75em}
+}
+@container (max-width:270px){
+ .day-intro .kicker{gap:5px 8px;font-size:.875rem;letter-spacing:.03em}
+ .day-intro .kicker i{width:16px}
+}
+@media print{
+ .day-intro,.day-intro .opening,.day-intro .journey{background:white;color:#143833;break-inside:avoid}
+ .day-intro .place,.day-intro .kicker,.day-intro .journey li,.day-intro .journey b,.day-divider{color:#143833}
+ .day-intro .ridge{display:none}
+ .day-divider{break-after:avoid}
+}
+.day-cover{display:block;position:relative;overflow:hidden;width:100%;cursor:zoom-in}
+.day-cover img{width:100%;height:auto;display:block;transition:transform .6s}
+.day-cover span{position:absolute;right:14px;bottom:14px;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;color:white;background:#153c3999;opacity:0;transition:opacity .2s}
+.day-cover:focus-visible{outline-offset:-5px}
+.day-cover:is(:hover,:focus-visible) span{opacity:1}
+.day-cover:hover img{transform:scale(1.025)}
+.day-intro .journey b{flex:none}
+.day-intro .journey li{overflow-wrap:anywhere}
+@media print{.day-cover span{display:none}}
 </style></head>
 <body id="top">
 <header><div class="bar">
@@ -179,10 +227,14 @@ input[type=checkbox]{accent-color:var(--sea);width:20px;height:20px}
 <div class="layout">
 <aside><div class="desk"><div class="tag">行程目錄 <em>Itinerary</em></div><nav aria-label="行程目錄"><a href="#day1" data-day="1"><span class="ord">01</span><span>啟程</span><small>09.17</small></a><a href="#day2" data-day="2"><span class="ord">02</span><span>溫泉小鎮</span><small>09.18</small></a><a href="#day3" data-day="3"><span class="ord">03</span><span>嗨！布拉格</span><small>09.19</small></a><a href="#day4" data-day="4"><span class="ord">04</span><span>千塔之城</span><small>09.20</small></a><a href="#day5" data-day="5"><span class="ord">05</span><span>悠閒時光</span><small>09.21</small></a><a href="#day6" data-day="6"><span class="ord">06</span><span>CK 小鎮</span><small>09.22</small></a><a href="#day7" data-day="7"><span class="ord">07</span><span>哈修塔特</span><small>09.23</small></a><a href="#day8" data-day="8"><span class="ord">08</span><span>國王湖</span><small>09.24</small></a><a href="#day9" data-day="9"><span class="ord">09</span><span>薩爾茲堡</span><small>09.25</small></a><a href="#day10" data-day="10"><span class="ord">10</span><span>維也納</span><small>09.26</small></a><a href="#day11" data-day="11"><span class="ord">11</span><span>歸途</span><small>09.27–28</small></a></nav><div class="byline"><a href="../../index.html">← GuanHong Liu 的首頁</a></div></div></aside>
 <div class="chapters"><article id="day1" aria-labelledby="title1">
-    <div class="opening"><div class="kicker">DAY 01 <i></i> 2018.09.17</div>
-    <h2 id="title1">啟程</h2><div class="place" lang="en">Taipei · Dubai</div></div>
-    <ul class="journey"><li><b>行</b>台北(EK367) → 杜拜(EK139) → 布拉格</li><li><b>宿</b>機上</li></ul>
-    <div class="prose">
+<div class="day-intro" role="group" aria-labelledby="title1">
+<div class="opening"><svg class="ridge" viewBox="0 0 360 66" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1"><path opacity=".28" d="M0 23 28 29 52 19 61 22 81 14 108 24 120 23 156 41 194 36 215 23 237 30 267 12 280 15 300 4 311 12 320 10 347 27 360 24"/><path opacity=".36" d="M0 11 15 16 26 25 41 24 77 39 93 35 107 39 133 34 160 45 180 47 205 38 213 39 248 23 269 30 295 24 308 27 341 13 360 15"/><path opacity=".2" fill="currentColor" fill-opacity=".27" d="M0 41 31 43 51 36 91 49 113 48 135 53 165 50 201 55 229 50 251 41 279 39 299 32 331 36 351 32 360 33V67H0"/></svg><div class="kicker">DAY 01 <i></i> 2018.09.17</div>
+<h2 id="title1">啟程</h2><div class="place" lang="en">Taipei · Dubai</div></div>
+<button class="photos single day-cover" type="button" aria-label="放大封面，停機坪上的阿聯酋客機"><img src="img/1-10.webp" width="1360" height="907" alt="停機坪上的阿聯酋客機" loading="lazy" decoding="async"><span aria-hidden="true"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span></button>
+<ul class="journey"><li><b>行</b>台北(EK367) → 杜拜(EK139) → 布拉格</li><li><b>宿</b>機上</li></ul>
+</div>
+<div class="day-divider" role="separator" aria-label="當日手記"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5Q7 3 1.8 5v14Q7 17 12 20.5 17 17 22.2 19V5Q17 3 12 6.5Zm0 0v14"/></svg></div>
+<div class="prose">
 <h3>前言</h3>
 <p>蜜月是整個結婚過程中最令人期待的部分，畢竟一輩子只有一次(潔:說好的二次蜜月勒)，而且難得放兩周左右的假，總算能去一些之前沒有去過的地方看看。錢，只要再賺就有了；時間和回憶，卻是再多的錢也買不到，於是我們一開始就捨棄了省錢的自由行路線，開始踏上行程比較之路。</p>
 <p>我們一開始就鎖定歐洲的國家，因為一直很嚮往各大平台上網友分享的美麗風景，對於馬爾地夫那一類度假的選擇倒是相對沒有興趣。</p>
@@ -230,10 +282,14 @@ input[type=checkbox]{accent-color:var(--sea);width:20px;height:20px}
 <p class="orig-cap"><span>原圖說</span>機上看到的哈里發塔</p>
 </div><div class="footnote"><span>初刊於 2018年11月3日</span><a class="external" target="_blank" rel="noreferrer noopener" href="https://www.facebook.com/notes/368346261025764/">Facebook 原文</a></div></article>
 <article id="day2" aria-labelledby="title2">
-    <div class="opening"><div class="kicker">DAY 02 <i></i> 2018.09.18</div>
-    <h2 id="title2">溫泉小鎮</h2><div class="place" lang="en">Karlovy Vary</div></div>
-    <ul class="journey"><li><b>行</b>布拉格 → 卡羅維瓦利 (Karlovy Vary)</li><li><b>宿</b>Grandhotel Pupp</li></ul>
-    <div class="prose">
+<div class="day-intro" role="group" aria-labelledby="title2">
+<div class="opening"><svg class="ridge" viewBox="0 0 360 66" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1"><path opacity=".28" d="M0 23 28 29 52 19 61 22 81 14 108 24 120 23 156 41 194 36 215 23 237 30 267 12 280 15 300 4 311 12 320 10 347 27 360 24"/><path opacity=".36" d="M0 11 15 16 26 25 41 24 77 39 93 35 107 39 133 34 160 45 180 47 205 38 213 39 248 23 269 30 295 24 308 27 341 13 360 15"/><path opacity=".2" fill="currentColor" fill-opacity=".27" d="M0 41 31 43 51 36 91 49 113 48 135 53 165 50 201 55 229 50 251 41 279 39 299 32 331 36 351 32 360 33V67H0"/></svg><div class="kicker">DAY 02 <i></i> 2018.09.18</div>
+<h2 id="title2">溫泉小鎮</h2><div class="place" lang="en">Karlovy Vary</div></div>
+<button class="photos single day-cover" type="button" aria-label="放大封面，河畔街景"><img src="img/2-48.webp" width="1360" height="907" alt="河畔街景" loading="lazy" decoding="async"><span aria-hidden="true"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span></button>
+<ul class="journey"><li><b>行</b>布拉格 → 卡羅維瓦利 (Karlovy Vary)</li><li><b>宿</b>Grandhotel Pupp</li></ul>
+</div>
+<div class="day-divider" role="separator" aria-label="當日手記"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5Q7 3 1.8 5v14Q7 17 12 20.5 17 17 22.2 19V5Q17 3 12 6.5Zm0 0v14"/></svg></div>
+<div class="prose">
 <h3>布拉格機場</h3>
 <p class="orig-cap"><span>原圖說</span>終於領到行李了!</p>
 <p>經過19個小時終於到達了捷克首都: 布拉格了，時間有點緊湊只能隨便拍了幾張飛機照，就要去排入關了，似乎是歐洲難民潮加上總總因素讓入關充滿了各種不確定性，很多事情領隊都要先跟大家說好，像是我們雖然是參加12天的行程但是統一講玩10天、準備好電子機票讓海關不會覺得我們會跳機，不過最後是非常順利的入關了！生平第一次踏入歐盟境內，其實也沒有太多興奮，因為還要領行李阿！跟別的團員比較了一下我們的行李箱真的是小的可憐，只能跟自己說要是真的裝不下就去買一個Rimowa了XD</p>
@@ -284,10 +340,14 @@ input[type=checkbox]{accent-color:var(--sea);width:20px;height:20px}
 <p>回到飯店是當地時間八點，台灣時間已經凌晨了，正是最好睡的時間，簡單整理行李、備份照片，就上床準備迎接明天的行程了！領隊說應該很多人半夜會睡不著，真慶幸我們都沒有這個困擾，隔天根本就不想起床XD</p>
 </div><div class="footnote"><span>初刊於 2018年11月7日</span><a class="external" target="_blank" rel="noreferrer noopener" href="https://www.facebook.com/notes/3427468900632963/">Facebook 原文</a></div></article>
 <article id="day3" aria-labelledby="title3">
-    <div class="opening"><div class="kicker">DAY 03 <i></i> 2018.09.19</div>
-    <h2 id="title3">嗨！布拉格</h2><div class="place" lang="en">Mariánské Lázně · Praha</div></div>
-    <ul class="journey"><li><b>行</b>卡羅維瓦利 (Karlovy Vary) → 瑪麗安斯基(Marianske Lazne) → 布拉格</li><li><b>宿</b>Art Nouveau Palace Hotel Prague</li></ul>
-    <div class="prose">
+<div class="day-intro" role="group" aria-labelledby="title3">
+<div class="opening"><svg class="ridge" viewBox="0 0 360 66" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1"><path opacity=".28" d="M0 23 28 29 52 19 61 22 81 14 108 24 120 23 156 41 194 36 215 23 237 30 267 12 280 15 300 4 311 12 320 10 347 27 360 24"/><path opacity=".36" d="M0 11 15 16 26 25 41 24 77 39 93 35 107 39 133 34 160 45 180 47 205 38 213 39 248 23 269 30 295 24 308 27 341 13 360 15"/><path opacity=".2" fill="currentColor" fill-opacity=".27" d="M0 41 31 43 51 36 91 49 113 48 135 53 165 50 201 55 229 50 251 41 279 39 299 32 331 36 351 32 360 33V67H0"/></svg><div class="kicker">DAY 03 <i></i> 2018.09.19</div>
+<h2 id="title3">嗨！布拉格</h2><div class="place" lang="en">Mariánské Lázně · Praha</div></div>
+<button class="photos single day-cover" type="button" aria-label="放大封面，夜色裡的老城廣場"><img src="img/3-151.webp" width="2100" height="1400" alt="夜色裡的老城廣場" loading="lazy" decoding="async"><span aria-hidden="true"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span></button>
+<ul class="journey"><li><b>行</b>卡羅維瓦利 (Karlovy Vary) → 瑪麗安斯基(Marianske Lazne) → 布拉格</li><li><b>宿</b>Art Nouveau Palace Hotel Prague</li></ul>
+</div>
+<div class="day-divider" role="separator" aria-label="當日手記"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5Q7 3 1.8 5v14Q7 17 12 20.5 17 17 22.2 19V5Q17 3 12 6.5Zm0 0v14"/></svg></div>
+<div class="prose">
 <h3>卡羅維瓦利</h3>
 <p class="orig-cap"><span>原圖說</span>早餐</p>
 <p>今天的早餐在飯店裡面，在一個看起來非常有歷史的餐廳裡面用餐也是蠻特別的體驗，不過肚子餓了是也沒管那麼多啦，拍張照交代一下XD</p>
@@ -360,10 +420,14 @@ input[type=checkbox]{accent-color:var(--sea);width:20px;height:20px}
 <p>雖然有很多顧慮，但燈打在那些古老建築的景色還是非常漂亮的，在解散之後拍了幾張照片，就趕快把相機收起來了。晚上明顯的感受到不少的涼意，加上店家也幾乎都休息了， 想想還是留點體力給明天，繞個半小時左右就走回飯店休息了。</p>
 </div><div class="footnote"><span>初刊於 2018年11月13日</span><a class="external" target="_blank" rel="noreferrer noopener" href="https://www.facebook.com/notes/361137025265139/">Facebook 原文</a></div></article>
 <article id="day4" aria-labelledby="title4">
-    <div class="opening"><div class="kicker">DAY 04 <i></i> 2018.09.20</div>
-    <h2 id="title4">千塔之城</h2><div class="place" lang="en">Praha</div></div>
-    <ul class="journey"><li><b>行</b>布拉格(城堡區、小城區、伏爾塔瓦河、猶太區)</li><li><b>宿</b>Art Nouveau Palace Hotel Prague</li></ul>
-    <div class="prose">
+<div class="day-intro" role="group" aria-labelledby="title4">
+<div class="opening"><svg class="ridge" viewBox="0 0 360 66" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1"><path opacity=".28" d="M0 23 28 29 52 19 61 22 81 14 108 24 120 23 156 41 194 36 215 23 237 30 267 12 280 15 300 4 311 12 320 10 347 27 360 24"/><path opacity=".36" d="M0 11 15 16 26 25 41 24 77 39 93 35 107 39 133 34 160 45 180 47 205 38 213 39 248 23 269 30 295 24 308 27 341 13 360 15"/><path opacity=".2" fill="currentColor" fill-opacity=".27" d="M0 41 31 43 51 36 91 49 113 48 135 53 165 50 201 55 229 50 251 41 279 39 299 32 331 36 351 32 360 33V67H0"/></svg><div class="kicker">DAY 04 <i></i> 2018.09.20</div>
+<h2 id="title4">千塔之城</h2><div class="place" lang="en">Praha</div></div>
+<button class="photos single day-cover" type="button" aria-label="放大封面，從伏爾塔瓦河看查理大橋"><img src="img/4-224.webp" width="2100" height="1400" alt="從伏爾塔瓦河看查理大橋" loading="lazy" decoding="async"><span aria-hidden="true"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span></button>
+<ul class="journey"><li><b>行</b>布拉格(城堡區、小城區、伏爾塔瓦河、猶太區)</li><li><b>宿</b>Art Nouveau Palace Hotel Prague</li></ul>
+</div>
+<div class="day-divider" role="separator" aria-label="當日手記"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5Q7 3 1.8 5v14Q7 17 12 20.5 17 17 22.2 19V5Q17 3 12 6.5Zm0 0v14"/></svg></div>
+<div class="prose">
 <p>布拉格</p>
 <p class="orig-cap"><span>原圖說</span>早餐</p>
 <p>飯店的早餐，樣式還蠻多的，大概都是台灣見過的菜色，不過處理的方式有點小小的不同，可能配方不一樣吧，畢竟口味還是會有調整，歐姆蛋不像在台灣都捲成一團，賣像差了一點，不過還是很美味，住在這裡的三天每天都要點一份！</p>
@@ -445,10 +509,14 @@ input[type=checkbox]{accent-color:var(--sea);width:20px;height:20px}
 <p>看完劇也將近十點了，早早洗洗睡為明天的購物行程準備摟~</p>
 </div><div class="footnote"><span>初刊於 2018年11月19日</span><a class="external" target="_blank" rel="noreferrer noopener" href="https://www.facebook.com/notes/388942998933412/">Facebook 原文</a></div></article>
 <article id="day5" aria-labelledby="title5">
-    <div class="opening"><div class="kicker">DAY 05 <i></i> 2018.09.21</div>
-    <h2 id="title5">悠閒時光</h2><div class="place" lang="en">Praha</div></div>
-    <ul class="journey"><li><b>行</b>布拉格(新城區、老城區、自由活動)</li><li><b>宿</b>Art Nouveau Palace Hotel Prague</li></ul>
-    <div class="prose">
+<div class="day-intro" role="group" aria-labelledby="title5">
+<div class="opening"><svg class="ridge" viewBox="0 0 360 66" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1"><path opacity=".28" d="M0 23 28 29 52 19 61 22 81 14 108 24 120 23 156 41 194 36 215 23 237 30 267 12 280 15 300 4 311 12 320 10 347 27 360 24"/><path opacity=".36" d="M0 11 15 16 26 25 41 24 77 39 93 35 107 39 133 34 160 45 180 47 205 38 213 39 248 23 269 30 295 24 308 27 341 13 360 15"/><path opacity=".2" fill="currentColor" fill-opacity=".27" d="M0 41 31 43 51 36 91 49 113 48 135 53 165 50 201 55 229 50 251 41 279 39 299 32 331 36 351 32 360 33V67H0"/></svg><div class="kicker">DAY 05 <i></i> 2018.09.21</div>
+<h2 id="title5">悠閒時光</h2><div class="place" lang="en">Praha</div></div>
+<button class="photos single day-cover" type="button" aria-label="放大封面，鐘塔下的布拉格紅屋頂"><img src="img/5-29.webp" width="2100" height="1400" alt="鐘塔下的布拉格紅屋頂" loading="lazy" decoding="async"><span aria-hidden="true"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span></button>
+<ul class="journey"><li><b>行</b>布拉格(新城區、老城區、自由活動)</li><li><b>宿</b>Art Nouveau Palace Hotel Prague</li></ul>
+</div>
+<div class="day-divider" role="separator" aria-label="當日手記"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5Q7 3 1.8 5v14Q7 17 12 20.5 17 17 22.2 19V5Q17 3 12 6.5Zm0 0v14"/></svg></div>
+<div class="prose">
 <p>布拉格</p>
 <h3>新城區</h3>
 <p class="orig-cap"><span>原圖說</span>瓦茲拉夫廣場</p>
@@ -501,10 +569,14 @@ input[type=checkbox]{accent-color:var(--sea);width:20px;height:20px}
 <p>在布拉格的最後一晚，還真覺得有那麼一點感傷，這輩子不知道還有沒有機會來到這個城市，但旅程還沒結束，就整理好心情回飯店，準備迎接下一個城市摟~</p>
 </div><div class="footnote"><span>初刊於 2018年12月9日</span><a class="external" target="_blank" rel="noreferrer noopener" href="https://www.facebook.com/notes/387328955595507/">Facebook 原文</a></div></article>
 <article id="day6" aria-labelledby="title6">
-    <div class="opening"><div class="kicker">DAY 06 <i></i> 2018.09.22</div>
-    <h2 id="title6">CK 小鎮</h2><div class="place" lang="en">Český Krumlov</div></div>
-    <ul class="journey"><li><b>行</b>克倫洛夫(Cesky Krumlov)</li><li><b>宿</b>Hotel Zlaty Andel Cesky Krumlov</li></ul>
-    <div class="prose">
+<div class="day-intro" role="group" aria-labelledby="title6">
+<div class="opening"><svg class="ridge" viewBox="0 0 360 66" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1"><path opacity=".28" d="M0 23 28 29 52 19 61 22 81 14 108 24 120 23 156 41 194 36 215 23 237 30 267 12 280 15 300 4 311 12 320 10 347 27 360 24"/><path opacity=".36" d="M0 11 15 16 26 25 41 24 77 39 93 35 107 39 133 34 160 45 180 47 205 38 213 39 248 23 269 30 295 24 308 27 341 13 360 15"/><path opacity=".2" fill="currentColor" fill-opacity=".27" d="M0 41 31 43 51 36 91 49 113 48 135 53 165 50 201 55 229 50 251 41 279 39 299 32 331 36 351 32 360 33V67H0"/></svg><div class="kicker">DAY 06 <i></i> 2018.09.22</div>
+<h2 id="title6">CK 小鎮</h2><div class="place" lang="en">Český Krumlov</div></div>
+<button class="photos single day-cover" type="button" aria-label="放大封面，夕陽裡的小鎮"><img src="img/6-187.webp" width="2100" height="1400" alt="夕陽裡的小鎮" loading="lazy" decoding="async"><span aria-hidden="true"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span></button>
+<ul class="journey"><li><b>行</b>克倫洛夫(Cesky Krumlov)</li><li><b>宿</b>Hotel Zlaty Andel Cesky Krumlov</li></ul>
+</div>
+<div class="day-divider" role="separator" aria-label="當日手記"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5Q7 3 1.8 5v14Q7 17 12 20.5 17 17 22.2 19V5Q17 3 12 6.5Zm0 0v14"/></svg></div>
+<div class="prose">
 <p>克倫洛夫</p>
 <h3>出發</h3>
 <p class="orig-cap"><span>原圖說</span>休息站</p>
@@ -589,10 +661,14 @@ input[type=checkbox]{accent-color:var(--sea);width:20px;height:20px}
 <p>有團員發現晚上有當地人的英文導覽，本來想去看看不過走一整天真的覺得累了，還是早點休息明天就往奧地利前進了!</p>
 </div><div class="footnote"><span>初刊於 2018年12月22日</span><a class="external" target="_blank" rel="noreferrer noopener" href="https://www.facebook.com/notes/837124323762813/">Facebook 原文</a></div></article>
 <article id="day7" aria-labelledby="title7">
-    <div class="opening"><div class="kicker">DAY 07 <i></i> 2018.09.23</div>
-    <h2 id="title7">哈修塔特</h2><div class="place" lang="en">Hallstatt · St. Wolfgang</div></div>
-    <ul class="journey"><li><b>行</b>克倫洛夫(Cesky Krumlov) → 哈修塔特(Hallstatt) → 聖沃夫岡(St. Wolfgang)</li><li><b>宿</b>Hotel Weisses Rossl am Wolfgangsee</li></ul>
-    <div class="prose">
+<div class="day-intro" role="group" aria-labelledby="title7">
+<div class="opening"><svg class="ridge" viewBox="0 0 360 66" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1"><path opacity=".28" d="M0 23 28 29 52 19 61 22 81 14 108 24 120 23 156 41 194 36 215 23 237 30 267 12 280 15 300 4 311 12 320 10 347 27 360 24"/><path opacity=".36" d="M0 11 15 16 26 25 41 24 77 39 93 35 107 39 133 34 160 45 180 47 205 38 213 39 248 23 269 30 295 24 308 27 341 13 360 15"/><path opacity=".2" fill="currentColor" fill-opacity=".27" d="M0 41 31 43 51 36 91 49 113 48 135 53 165 50 201 55 229 50 251 41 279 39 299 32 331 36 351 32 360 33V67H0"/></svg><div class="kicker">DAY 07 <i></i> 2018.09.23</div>
+<h2 id="title7">哈修塔特</h2><div class="place" lang="en">Hallstatt · St. Wolfgang</div></div>
+<button class="photos single day-cover" type="button" aria-label="放大封面，哈修塔特湖邊的合影"><img src="img/7-122.webp" width="1360" height="907" alt="哈修塔特湖邊的合影" loading="lazy" decoding="async"><span aria-hidden="true"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span></button>
+<ul class="journey"><li><b>行</b>克倫洛夫(Cesky Krumlov) → 哈修塔特(Hallstatt) → 聖沃夫岡(St. Wolfgang)</li><li><b>宿</b>Hotel Weisses Rossl am Wolfgangsee</li></ul>
+</div>
+<div class="day-divider" role="separator" aria-label="當日手記"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5Q7 3 1.8 5v14Q7 17 12 20.5 17 17 22.2 19V5Q17 3 12 6.5Zm0 0v14"/></svg></div>
+<div class="prose">
 <h3>克倫洛夫</h3>
 <p class="orig-cap"><span>原圖說</span>潮潮的口罩</p>
 <p>這天的早餐完全沒有印象，連照片也沒有，應該是真的很弱導致完全沒有印象吧XD</p>
@@ -650,10 +726,14 @@ input[type=checkbox]{accent-color:var(--sea);width:20px;height:20px}
 <p class="orig-cap"><span>原圖說</span>房間看到的夜景，有大大的月亮</p>
 </div><div class="footnote"><span>初刊於 2019年1月4日</span><a class="external" target="_blank" rel="noreferrer noopener" href="https://www.facebook.com/notes/1785497374937769/">Facebook 原文</a></div></article>
 <article id="day8" aria-labelledby="title8">
-    <div class="opening"><div class="kicker">DAY 08 <i></i> 2018.09.24</div>
-    <h2 id="title8">國王湖</h2><div class="place" lang="en">Königssee</div></div>
-    <ul class="journey"><li><b>行</b>聖沃夫岡(St. Wolfgang) → 哈萊茵鹽礦(Salzwelten Hallein) → 國王湖</li><li><b>宿</b>Kempinski Hotel Berchtesgaden</li></ul>
-    <div class="prose">
+<div class="day-intro" role="group" aria-labelledby="title8">
+<div class="opening"><svg class="ridge" viewBox="0 0 360 66" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1"><path opacity=".28" d="M0 23 28 29 52 19 61 22 81 14 108 24 120 23 156 41 194 36 215 23 237 30 267 12 280 15 300 4 311 12 320 10 347 27 360 24"/><path opacity=".36" d="M0 11 15 16 26 25 41 24 77 39 93 35 107 39 133 34 160 45 180 47 205 38 213 39 248 23 269 30 295 24 308 27 341 13 360 15"/><path opacity=".2" fill="currentColor" fill-opacity=".27" d="M0 41 31 43 51 36 91 49 113 48 135 53 165 50 201 55 229 50 251 41 279 39 299 32 331 36 351 32 360 33V67H0"/></svg><div class="kicker">DAY 08 <i></i> 2018.09.24</div>
+<h2 id="title8">國王湖</h2><div class="place" lang="en">Königssee</div></div>
+<button class="photos single day-cover" type="button" aria-label="放大封面，湖畔的聖巴特羅梅修道院"><img src="img/8-55.webp" width="2100" height="1400" alt="湖畔的聖巴特羅梅修道院" loading="lazy" decoding="async"><span aria-hidden="true"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span></button>
+<ul class="journey"><li><b>行</b>聖沃夫岡(St. Wolfgang) → 哈萊茵鹽礦(Salzwelten Hallein) → 國王湖</li><li><b>宿</b>Kempinski Hotel Berchtesgaden</li></ul>
+</div>
+<div class="day-divider" role="separator" aria-label="當日手記"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5Q7 3 1.8 5v14Q7 17 12 20.5 17 17 22.2 19V5Q17 3 12 6.5Zm0 0v14"/></svg></div>
+<div class="prose">
 <h3>白馬酒店</h3>
 <p>今天的早餐算是到目前為止最豐富的，除了麵包有很多選擇，還有現榨的柳橙汁、含蜂巢的蜂蜜等等，不過為什麼特別強調是到目前為止呢?因為隔一天就被超越了XD</p>
 <p>聽說今天的中餐是整條的魚，有耳聞可能不太合胃口，早餐一定要吃得非常飽! 不過胃畢竟有限，明明吃到都塞不下了中午還是覺得有點餓QQ</p>
@@ -714,10 +794,14 @@ input[type=checkbox]{accent-color:var(--sea);width:20px;height:20px}
 <div class="photos single"><figure class=""><button class="zoom" type="button" data-img="56" aria-label="放大相片，晚餐的甜點"><img src="img/8-149.webp" width="1360" height="907" alt="晚餐的甜點" loading="lazy" decoding="async"><span><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span></button><figcaption>晚餐的甜點</figcaption></figure></div>
 </div><div class="footnote"><span>初刊於 2019年1月10日</span><a class="external" target="_blank" rel="noreferrer noopener" href="https://www.facebook.com/notes/3431710506866971/">Facebook 原文</a></div></article>
 <article id="day9" aria-labelledby="title9">
-    <div class="opening"><div class="kicker">DAY 09 <i></i> 2018.09.25</div>
-    <h2 id="title9">薩爾茲堡</h2><div class="place" lang="en">Salzburg</div></div>
-    <ul class="journey"><li><b>行</b>山林秘境 → 薩爾茲堡(Salzburg) → 維也納(Vienna)</li><li><b>宿</b>The Ritz-Carlton Vienna</li></ul>
-    <div class="prose">
+<div class="day-intro" role="group" aria-labelledby="title9">
+<div class="opening"><svg class="ridge" viewBox="0 0 360 66" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1"><path opacity=".28" d="M0 23 28 29 52 19 61 22 81 14 108 24 120 23 156 41 194 36 215 23 237 30 267 12 280 15 300 4 311 12 320 10 347 27 360 24"/><path opacity=".36" d="M0 11 15 16 26 25 41 24 77 39 93 35 107 39 133 34 160 45 180 47 205 38 213 39 248 23 269 30 295 24 308 27 341 13 360 15"/><path opacity=".2" fill="currentColor" fill-opacity=".27" d="M0 41 31 43 51 36 91 49 113 48 135 53 165 50 201 55 229 50 251 41 279 39 299 32 331 36 351 32 360 33V67H0"/></svg><div class="kicker">DAY 09 <i></i> 2018.09.25</div>
+<h2 id="title9">薩爾茲堡</h2><div class="place" lang="en">Salzburg</div></div>
+<button class="photos single day-cover" type="button" aria-label="放大封面，從高堡俯瞰城市"><img src="img/9-132.webp" width="1360" height="907" alt="從高堡俯瞰城市" loading="lazy" decoding="async"><span aria-hidden="true"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span></button>
+<ul class="journey"><li><b>行</b>山林秘境 → 薩爾茲堡(Salzburg) → 維也納(Vienna)</li><li><b>宿</b>The Ritz-Carlton Vienna</li></ul>
+</div>
+<div class="day-divider" role="separator" aria-label="當日手記"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5Q7 3 1.8 5v14Q7 17 12 20.5 17 17 22.2 19V5Q17 3 12 6.5Zm0 0v14"/></svg></div>
+<div class="prose">
 <h3>山林秘境</h3>
 <p>今天的早餐是整個行程裡面最強的一餐! 選擇豐富到不知道該怎麼下手，像是果醬就有超過10個選擇，也不知道是什麼醬，反正就沾沾看再說XD 果汁的種類也非常多，不過跟之前不一樣的地方是沒有現做的蛋料理了，想想也沒錯，種類這麼多還要弄現做成本感覺有點高。</p>
 <div class="photos single"><figure class=""><button class="zoom" type="button" data-img="57" aria-label="放大相片，山林秘境的早餐廳"><img src="img/9-0.webp" width="1360" height="907" alt="山林秘境的早餐廳" loading="lazy" decoding="async"><span><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span></button><figcaption>山林秘境的早餐廳</figcaption></figure></div>
@@ -796,10 +880,14 @@ input[type=checkbox]{accent-color:var(--sea);width:20px;height:20px}
 <p>我們會在這邊住兩個晚上，不過隨著旅程接近尾聲，行李也要開始整理啦! 還有最麻煩的退稅，歐洲退稅真的是很複雜，領隊說因為歐盟缺錢所以搞得很複雜讓很多人懶得退或退失敗他們就賺了XD 聽起來好像也是蠻合理的，反正精品定價都比台灣便宜很多了，退稅就有是多賺吧!</p>
 </div><div class="footnote"><span>初刊於 2019年1月20日</span><a class="external" target="_blank" rel="noreferrer noopener" href="https://www.facebook.com/notes/644841766176139/">Facebook 原文</a></div></article>
 <article id="day10" aria-labelledby="title10">
-    <div class="opening"><div class="kicker">DAY 10 <i></i> 2018.09.26</div>
-    <h2 id="title10">維也納</h2><div class="place" lang="en">Wien</div></div>
-    <ul class="journey"><li><b>行</b>維也納(Vienna)</li><li><b>宿</b>The Ritz-Carlton Vienna</li></ul>
-    <div class="prose">
+<div class="day-intro" role="group" aria-labelledby="title10">
+<div class="opening"><svg class="ridge" viewBox="0 0 360 66" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1"><path opacity=".28" d="M0 23 28 29 52 19 61 22 81 14 108 24 120 23 156 41 194 36 215 23 237 30 267 12 280 15 300 4 311 12 320 10 347 27 360 24"/><path opacity=".36" d="M0 11 15 16 26 25 41 24 77 39 93 35 107 39 133 34 160 45 180 47 205 38 213 39 248 23 269 30 295 24 308 27 341 13 360 15"/><path opacity=".2" fill="currentColor" fill-opacity=".27" d="M0 41 31 43 51 36 91 49 113 48 135 53 165 50 201 55 229 50 251 41 279 39 299 32 331 36 351 32 360 33V67H0"/></svg><div class="kicker">DAY 10 <i></i> 2018.09.26</div>
+<h2 id="title10">維也納</h2><div class="place" lang="en">Wien</div></div>
+<button class="photos single day-cover" type="button" aria-label="放大封面，音樂會之夜"><img src="img/10-168.webp" width="1360" height="907" alt="音樂會之夜" loading="lazy" decoding="async"><span aria-hidden="true"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span></button>
+<ul class="journey"><li><b>行</b>維也納(Vienna)</li><li><b>宿</b>The Ritz-Carlton Vienna</li></ul>
+</div>
+<div class="day-divider" role="separator" aria-label="當日手記"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5Q7 3 1.8 5v14Q7 17 12 20.5 17 17 22.2 19V5Q17 3 12 6.5Zm0 0v14"/></svg></div>
+<div class="prose">
 <p>維也納</p>
 <h3>早餐</h3>
 <p class="orig-cap"><span>原圖說</span>76歐元的帳單</p>
@@ -852,10 +940,14 @@ input[type=checkbox]{accent-color:var(--sea);width:20px;height:20px}
 <p>今天是在維也納的最後一晚了，雖然很不想，但還是要準備跟他說再見，晚上最重要的事情就是把行李打包好，費盡千辛萬苦終於把所有的戰利品塞進去啦! 講了10幾天說可以買個行李箱回去最後還是沒有買，還好有帶旅行袋可以裝點不怕摔的東西...</p>
 </div><div class="footnote"><span>初刊於 2019年2月3日</span><a class="external" target="_blank" rel="noreferrer noopener" href="https://www.facebook.com/notes/3164825960296386/">Facebook 原文</a></div></article>
 <article id="day11" aria-labelledby="title11">
-    <div class="opening"><div class="kicker">DAY 11–12 <i></i> 2018.09.27–28</div>
-    <h2 id="title11">歸途</h2><div class="place" lang="en">Wien · Dubai · Taipei</div></div>
-    <ul class="journey"><li><b>行</b>維也納 → 杜拜(EK128) → 台北(EK366)</li></ul>
-    <div class="prose">
+<div class="day-intro" role="group" aria-labelledby="title11">
+<div class="opening"><svg class="ridge" viewBox="0 0 360 66" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1"><path opacity=".28" d="M0 23 28 29 52 19 61 22 81 14 108 24 120 23 156 41 194 36 215 23 237 30 267 12 280 15 300 4 311 12 320 10 347 27 360 24"/><path opacity=".36" d="M0 11 15 16 26 25 41 24 77 39 93 35 107 39 133 34 160 45 180 47 205 38 213 39 248 23 269 30 295 24 308 27 341 13 360 15"/><path opacity=".2" fill="currentColor" fill-opacity=".27" d="M0 41 31 43 51 36 91 49 113 48 135 53 165 50 201 55 229 50 251 41 279 39 299 32 331 36 351 32 360 33V67H0"/></svg><div class="kicker">DAY 11–12 <i></i> 2018.09.27–28</div>
+<h2 id="title11">歸途</h2><div class="place" lang="en">Wien · Dubai · Taipei</div></div>
+<button class="photos single day-cover" type="button" aria-label="放大封面，最後一站的合影"><img src="img/11-41.webp" width="1360" height="907" alt="最後一站的合影" loading="lazy" decoding="async"><span aria-hidden="true"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span></button>
+<ul class="journey"><li><b>行</b>維也納 → 杜拜(EK128) → 台北(EK366)</li></ul>
+</div>
+<div class="day-divider" role="separator" aria-label="當日手記"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5Q7 3 1.8 5v14Q7 17 12 20.5 17 17 22.2 19V5Q17 3 12 6.5Zm0 0v14"/></svg></div>
+<div class="prose">
 <p>維也納</p>
 <h3>百水公寓</h3>
 <p>轉眼間來到旅程的最後一天了，下午就要踏上歸國的路，吃完早餐，提上行李，第一個點來到百水公寓，是奧地利的藝術家漢德瓦薩建立的一處公共住宅，充滿了人類與自然共生的設計，像是建築物中會突然冒出一棵樹、不自然的接縫，都讓這棟建築變得相當特別。</p>
@@ -952,6 +1044,12 @@ function show(n){
  if(!$('lightbox').open)$('lightbox').showModal();
 }
 shots.forEach((b,i)=>b.onclick=()=>show(i));
+// A day cover opens the existing photograph without adding a second gallery entry.
+document.querySelectorAll('.day-cover').forEach(cover=>{
+ const src=cover.querySelector('img').getAttribute('src');
+ const photo=shots.find(b=>b.querySelector('img').getAttribute('src')===src);
+ if(photo)cover.onclick=()=>photo.click();
+});
 $('gallery').onclick=()=>{
  update();
  const first=dayIndex?articles[dayIndex-1].querySelector('button.zoom'):shots[0];
