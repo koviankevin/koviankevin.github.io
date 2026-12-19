@@ -319,6 +319,12 @@ dialog::backdrop{background:#07191794;backdrop-filter:blur(4px)}
  .travel-story figcaption{margin-top:6px;font-size:.9rem}
  .story-end{gap:6px 14px;font-size:.93rem}
 }
+.travel-story .story-preface{margin-top:clamp(30px,4vw,50px)}
+.posted-day .story-text,.travel-story .story-preface{overflow-wrap:anywhere}
+.posted-day .story-photos+.story-text{margin-top:clamp(24px,3.5vw,42px)}
+.posted-day .story-text h3{font:600 1.12em/1.65 var(--serif);margin:1.9em 0 .65em;color:var(--teal)}
+.posted-day .story-photos.columns-1 img{max-height:78vh;width:100%;object-fit:contain}
+.posted-day .story-photos.columns-1 figcaption{text-align:center}
 
 /* The header and both columns are shared by both editions. */
 .welcome{background:#faf8ee url(landscape.svg) center bottom/100% 100% no-repeat;position:relative;isolation:isolate}
