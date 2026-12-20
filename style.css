@@ -326,6 +326,15 @@ dialog::backdrop{background:#07191794;backdrop-filter:blur(4px)}
 .posted-day .story-photos.columns-1 img{max-height:78vh;width:100%;object-fit:contain}
 .posted-day .story-photos.columns-1 figcaption{text-align:center}
 
+.related-trips{margin:2.25rem auto 1.2rem;text-align:left;max-width:68rem}
+.related-trips>b{font-size:1.2rem;font-weight:700;letter-spacing:.08em}
+.related-trips>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.related-trips>div>a{display:grid;align-content:start;gap:6px;color:inherit;text-decoration:none;border:1px solid #8a938b66;border-radius:14px;padding:17px 20px;line-height:1.6;background:rgba(125,152,138,.06)}
+.related-trips a small{font-size:.9rem;opacity:.85;font-variant-numeric:tabular-nums}
+.related-trips a strong{font-size:1.08rem;font-weight:600}
+.related-trips>div>a:is(:hover,:focus-visible){border-color:currentColor;background:rgba(125,152,138,.16)}
+@media(max-width:620px){.related-trips>div{grid-template-columns:1fr;gap:10px}.related-trips>div>a{padding:14px 16px}}
+
 /* The header and both columns are shared by both editions. */
 .welcome{background:#faf8ee url(landscape.svg) center bottom/100% 100% no-repeat;position:relative;isolation:isolate}
 .welcome .wrap{min-height:27.78vw;display:flex;flex-direction:column;justify-content:center;padding-block:2em 4em}

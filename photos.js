@@ -9,6 +9,29 @@
   const caption=viewer.querySelector('figcaption')
   const counter=viewer.querySelector('span')
   let current=0
+  let leaving=false
+  function closePhoto(){
+    if(leaving)return
+    if(history.state?.journalPhoto){leaving=true;history.back()}
+    else viewer.close()
+  }
+  function restorePhoto(){
+    leaving=false
+    const saved=history.state?.journalPhoto
+    if(saved && saved.url===location.href && shots[saved.index]){
+      origin=shots[saved.index]
+      show(saved.index)
+    }else if(viewer.open){
+      const top=history.state?.photoReturn
+      viewer.close()
+      if(Number.isFinite(top))requestAnimationFrame(()=>requestAnimationFrame(()=>{
+        if(!viewer.open&&!history.state?.journalPhoto)window.scrollTo({top,behavior:'instant'})
+      }))
+    }
+  }
+  viewer.addEventListener('cancel',e=>{e.preventDefault();closePhoto()})
+  window.addEventListener('popstate',restorePhoto)
+  window.addEventListener('pageshow',restorePhoto)
   function show(n) {
     current=(n+shots.length)%shots.length
     const shot=shots[current]
@@ -16,7 +39,14 @@
     image.src=shot.href
     caption.textContent=image.alt
     counter.textContent=(current+1)+' / '+shots.length
-    if (!viewer.open) viewer.showModal()
+    const journalPhoto={index:current,url:location.href}
+    if (!viewer.open){
+      if(!history.state?.journalPhoto){
+        history.replaceState({...history.state,photoReturn:window.scrollY},'',location.href)
+        history.pushState({...history.state,journalPhoto},'',location.href)
+      }
+      viewer.showModal()
+    }else history.replaceState({...history.state,journalPhoto},'',location.href)
   }
   links.forEach(shot=>{
     shot.setAttribute('aria-haspopup','dialog')
@@ -27,17 +57,17 @@
       show(shots.findIndex(a=>a.href===shot.href))
     })
   })
-  viewer.querySelector('.photo-close').onclick=()=>viewer.close()
+  viewer.querySelector('.photo-close').onclick=closePhoto
   viewer.querySelector('.photo-next').onclick=()=>show(current+1)
   viewer.querySelector('.photo-prev').onclick=()=>show(current-1)
-  viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()})
+  viewer.addEventListener('click',e=>{if(e.target===viewer)closePhoto()})
   viewer.addEventListener('keydown',e=>{
     if (e.key==='ArrowLeft' || e.key==='ArrowRight') {
       e.preventDefault()
       show(current+(e.key==='ArrowLeft'?-1:1))
     }
   })
-  viewer.addEventListener('close',()=>{origin?.focus({preventScroll:true});image.removeAttribute('src')})
+  viewer.addEventListener('close',()=>{if(viewer.open)return;origin?.focus({preventScroll:true});image.removeAttribute('src')})
   let start
   image.addEventListener('touchcancel',()=>{start=null})
   image.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true})
