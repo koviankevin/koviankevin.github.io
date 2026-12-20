@@ -155,5 +155,13 @@ function focusTool() {
   item.querySelector('a').focus({preventScroll:true});
   item.scrollIntoView({block:'start'});
 }
+// Returning to the same search result does not dispatch hashchange.
+document.addEventListener('click', event => {
+  if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const result = event.target.closest('#results a');
+  if (!result || result.href !== location.href || !location.hash.startsWith('#project-')) return;
+  event.preventDefault();
+  focusTool();
+});
 window.addEventListener('hashchange',focusTool);
 if(location.hash) requestAnimationFrame(focusTool);

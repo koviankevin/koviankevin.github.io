@@ -33,9 +33,10 @@ import(absolute('projects/tools.mjs')).then(({tools})=>{
   inkread:'M12 6C8 3 5 4 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14M5 9l4 1m6 0 4-1'
  };
  if(feature)feature.replaceChildren();
+ const usageLabels={online:'線上使用',download:'下載使用'};
  for(const tool of tools){
   const path='projects/#project-'+tool.id;
-  const words=[tool.name,tool.category,tool.english,tool.description,...tool.tags].join(' ');
+  const words=[tool.name,tool.category,tool.english,tool.description,'軟體作品','GH Studio',usageLabels[tool.usage],...tool.tags].join(' ');
   entries.push({title:tool.name,group:'軟體作品 · '+tool.category,link:path,image:'',name:normalize(tool.name),tag:normalize(tool.category),text:normalize(words)});
   if(feature && feature.childElementCount<3){
    const item=node('a','tool-sample'),icon=node('span','tile-icon');
@@ -55,10 +56,14 @@ function node(tag,cls,text){
  if(text)n.textContent=text;
  return n;
 }
+// Direct navigation results must not be grouped as article chapters.
+const shortcuts=[
+ ['軟體作品 · GH Studio','projects/'],
+].map(([title,link])=>({title,link,group:'網站導覽',name:normalize(title),tag:'',text:'',shortcut:true}));
 function grouped(words){
  const books=new Map();
- for(const row of entries){
-  const url=row.link.startsWith('projects/')?row.link:row.link.split('#')[0];
+ for(const row of [...shortcuts,...entries]){
+  const url=row.shortcut||row.link.startsWith('projects/')?row.link:row.link.split('#')[0];
   if(!books.has(url))books.set(url,{main:row,parts:[]});
   const book=books.get(url);
   if(row.link===url)book.main=row;
@@ -84,7 +89,7 @@ function results(){
   const link=node('a','hit'),txt=node('span');
   link.href=absolute(m.link);
   if(m.image){const image=new Image();image.alt='';image.loading='lazy';image.src=absolute(m.image);link.append(image)}
-  else{const icon=node('span','symbol','〈/〉');link.append(icon);if(/^https?:/.test(m.link)){link.target='_blank';link.rel='noopener noreferrer'}}
+  else{const icon=node('span','symbol',m.shortcut?'→':'〈/〉');link.append(icon);if(/^https?:/.test(m.link)){link.target='_blank';link.rel='noopener noreferrer'}}
   txt.append(node('small','',m.group),node('b','',m.title));
   link.append(txt,$('.bottom a .ic').cloneNode(true));fragment.append(link);
   if(m.hits?.length){
