@@ -70,7 +70,7 @@ const FOOTPRINTS=[{"2026-taitung.html":["台東"],"2026-asakusa.html":["日本"]
   results.replaceChildren();
   for(const row of selected){
    const a=el('a');a.href=row.url;
-   if(row.thumb){const im=row.thumb.cloneNode();im.loading='lazy';im.alt='';a.append(im)}
+   if(row.thumb){const im=el('img');im.loading='lazy';im.src=row.thumb.getAttribute('src');im.alt='';a.append(im)}
    const text=el('span');text.append(el('small','',row.year+'　'+row.areas.join('、')),el('b','',row.title));
    a.append(text,el('i','','→'));results.append(a);
   }

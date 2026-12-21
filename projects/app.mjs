@@ -94,7 +94,27 @@ const clearSearchButton = document.querySelector('.tool-search-clear');
 const emptyState = document.querySelector('.tool-empty');
 let activeUsage = 'all';
 let composing = false;
+let restoringTools = false;
+// Store only this tab's filters. A direct project link must remain reachable.
+const filterKey = 'gh-studio:filter:v1';
+function previousTools() {
+  try {
+    const state = JSON.parse(sessionStorage.getItem(filterKey));
+    if (state && Object.hasOwn(filterLabels, state.usage) && typeof state.query === 'string') return state;
+  } catch {}
+  return {usage: 'all', query: ''};
+}
+function rememberTools() {
+  try {
+    if (activeUsage === 'all' && !searchInput.value) sessionStorage.removeItem(filterKey);
+    else sessionStorage.setItem(filterKey, JSON.stringify({usage: activeUsage, query: searchInput.value}));
+  } catch {}
+}
 function updateTools() {
+  // A filter selected after a deep link supersedes that card on reload.
+  if (!restoringTools && location.hash.startsWith('#project-')) {
+    history.replaceState(history.state, '', location.pathname + location.search);
+  }
   const query = normalizeSearch(searchInput.value);
   const terms = query ? query.split(/ +|(?<=[a-z0-9])(?=\p{Script=Han})|(?<=\p{Script=Han})(?=[a-z0-9])/u) : [];
   let visibleCount = 0;
@@ -110,6 +130,7 @@ function updateTools() {
   filterStatus.textContent = `${filterLabels[activeUsage]}：${query ? '找到 ' : ''}${visibleCount} 個工具`;
   clearSearchButton.hidden = searchInput.value.length === 0;
   emptyState.hidden = visibleCount !== 0;
+  if (!composing) rememberTools();
 }
 function filterTools(usage) {
   activeUsage = usage;
@@ -143,7 +164,14 @@ emptyState.querySelector('.tool-reset').addEventListener('click', () => {
   filterTools('all');
   searchInput.focus();
 });
-filterTools('all');
+function restoreTools() {
+  const state = previousTools();
+  searchInput.value = state.query;
+  restoringTools = true;
+  try { filterTools(state.usage); } finally { restoringTools = false; }
+}
+restoreTools();
+window.addEventListener('pageshow', event => { if (event.persisted) restoreTools(); });
 searchBox.hidden = false;
 filterBar.hidden = false;
 
@@ -151,7 +179,7 @@ function focusTool() {
   const hash = location.hash.slice(1);
   const item = document.getElementById(hash);
   if (!item || !item.classList.contains('tool-card')) return;
-  if (item.hidden) { searchInput.value = ''; filterTools('all'); }
+  if (item.hidden) { restoringTools = true; try { searchInput.value = ''; filterTools('all'); } finally { restoringTools = false; } }
   item.querySelector('a').focus({preventScroll:true});
   item.scrollIntoView({block:'start'});
 }

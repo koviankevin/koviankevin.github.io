@@ -80,9 +80,49 @@ function grouped(words){
  }
  return found.sort((a,b)=>b.rank-a.rank);
 }
+// Match chapter ordinals as numbers, not as digits anywhere in the article.
+function chapterQuery(input){
+ let day=0,date='',text=input.normalize('NFKC');
+ const digit='零一二三四五六七八九';
+ const ordinal=s=>{
+  if(/^\d+$/.test(s))return Number(s);
+  const [a,b]=s.replaceAll('兩','二').split('十');
+  return b===undefined?digit.indexOf(a):(a?digit.indexOf(a):1)*10+(b?digit.indexOf(b):0);
+ };
+ text=text.replace(/第\s*(0*\d{1,2}|[一二兩三四五六七八九]?十[一二三四五六七八九]?|[一二兩三四五六七八九])\s*[天日]|(?<![A-Za-z0-9])d(?:ay)?\s*0*(\d{1,2})(?![A-Za-z0-9])/i,(raw,zh,en)=>{
+  day=ordinal(zh||en);return day>0?' ':raw;
+ });
+ text=text.replace(/(?<![\d./年-])(0?[1-9]|1[0-2])(?:[./]|月)(0?[1-9]|[12]\d|3[01])日?(?!\d)/,(raw,m,d)=>{
+  date=m.padStart(2,'0')+'.'+d.padStart(2,'0');return ' ';
+ });
+ return {day,date,text:text.trim()};
+}
+function datedMatches(query,words){
+ const books=new Map(entries.map(row=>[row.link,row])),found=[];
+ for(const row of entries){
+  const match=row.link.match(/^(.+)#d(?:ay)?(\d+)$/);
+  if(!match||query.day&&Number(match[2])!==query.day)continue;
+  const date=row.group.match(/\d{4}\.\d{2}\.\d{2}/)?.[0]||'';
+  if(query.date&&!date.endsWith(query.date))continue;
+  const book=books.get(match[1]);
+  if(!book)continue;
+  const rank=w=>book.name.includes(w)?25:row.name.includes(w)?12:
+    normalize(date).includes(w)?10:row.tag.includes(w)||book.tag.includes(w)?6:
+    row.text.includes(w)||book.text.includes(w)?2:0;
+  if(!words.every(rank))continue;
+  found.push({...row,group:book.title+' · 第 '+Number(match[2])+' 天'+(date?' · '+date:''),
+    image:row.image||book.image,rank:words.reduce((n,w)=>n+rank(w),0)});
+ }
+ return found.sort((a,b)=>b.rank-a.rank);
+}
 function results(){
+ const chapter=chapterQuery(input.value);
+
  const words=input.value.normalize('NFKC').replace(/12\s*強/g,'十二強').trim().split(/\s+|(?<=[a-z0-9])(?=\p{Script=Han})|(?<=\p{Script=Han})(?=[a-z0-9])/iu).map(normalize).filter(Boolean);
- const matches=words.length?grouped(words):[...entries.filter(e=>!e.link.includes('#')&&!e.group.startsWith('軟體作品')).sort((a,b)=>b.group.replace(/^.*?([0-9]{4})/,'$1').localeCompare(a.group.replace(/^.*?([0-9]{4})/,'$1'))).slice(0,3),...entries.filter(e=>e.group.startsWith('軟體作品')).slice(0,2)];
+ const lookup=chapter.day||chapter.date;
+ const terms=lookup?chapter.text.toLowerCase().split(/\s+|(?<=[a-z0-9])(?=\p{Script=Han})|(?<=\p{Script=Han})(?=[a-z0-9])/iu).map(normalize).filter(Boolean):words;
+ const dated=lookup?datedMatches(chapter,terms):[];
+ const matches=dated.length?dated:words.length?grouped(words):[...entries.filter(e=>!e.link.includes('#')&&!e.group.startsWith('軟體作品')).sort((a,b)=>b.group.replace(/^.*?([0-9]{4})/,'$1').localeCompare(a.group.replace(/^.*?([0-9]{4})/,'$1'))).slice(0,3),...entries.filter(e=>e.group.startsWith('軟體作品')).slice(0,2)];
  $('#status').textContent=!words.length?'推薦閱讀與作品':matches.length?'找到 '+matches.length+' 筆結果':'找不到符合的內容，試試「婚禮」、「布拉格」或「音剪」。';
  const fragment=document.createDocumentFragment();
  for(const m of matches){
@@ -94,7 +134,7 @@ function results(){
   link.append(txt,$('.bottom a .ic').cloneNode(true));fragment.append(link);
   if(m.hits?.length){
    const parts=node('details','hit-parts');
-   parts.append(node('summary','',m.hits.length+' 個相符段落'));
+   parts.append(node('summary','',m.hits.length+(' 個相符段落')));
    for(const h of m.hits){
     const item=node('a'),num=h.link.split('#').pop().replace(/^(day|d|page)/,'');
     const label=h.link.includes('#page')?'第 '+num+' 頁':h.group.match(/\d{4}\.\d\d\.\d\d/)?.[0]||'第 '+num+' 天';
