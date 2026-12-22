@@ -82,7 +82,7 @@ function grouped(words){
 }
 // Match chapter ordinals as numbers, not as digits anywhere in the article.
 function chapterQuery(input){
- let day=0,date='',text=input.normalize('NFKC');
+ let day=0,date=null,text=input.normalize('NFKC');
  const digit='零一二三四五六七八九';
  const ordinal=s=>{
   if(/^\d+$/.test(s))return Number(s);
@@ -92,18 +92,47 @@ function chapterQuery(input){
  text=text.replace(/第\s*(0*\d{1,2}|[一二兩三四五六七八九]?十[一二三四五六七八九]?|[一二兩三四五六七八九])\s*[天日]|(?<![A-Za-z0-9])d(?:ay)?\s*0*(\d{1,2})(?![A-Za-z0-9])/i,(raw,zh,en)=>{
   day=ordinal(zh||en);return day>0?' ':raw;
  });
- text=text.replace(/(?<![\d./年-])(0?[1-9]|1[0-2])(?:[./]|月)(0?[1-9]|[12]\d|3[01])日?(?!\d)/,(raw,m,d)=>{
-  date=m.padStart(2,'0')+'.'+d.padStart(2,'0');return ' ';
+ const calendar=/(?<![\d./年-])(?:(\d{4})[./年-])?(0?[1-9]|1[0-2])[./月-](0?[1-9]|[12]\d|3[01])日?(?!\d)/;
+ text=text.replace(calendar,(_,year,month,day)=>{
+  date={year:year?Number(year):null,month:Number(month),day:Number(day)};
+  return ' ';
  });
  return {day,date,text:text.trim()};
+}
+
+// Keep the original label for display, including abbreviated ends such as “– 28”.
+function chapterDate(group){
+ return group.match(/\d{4}\.\d{2}\.\d{2}(?:\s*[-–—]\s*(?:(?:\d{4}\.)?\d{2}\.)?\d{2})?$/)?.[0]||'';
+}
+function utcDay(year,month,day){
+ const time=Date.UTC(year,month-1,day);
+ const date=new Date(time);
+ // Reject calendar overflow (e.g. February 30) instead of matching March.
+ return date.getUTCMonth()===month-1&&date.getUTCDate()===day?time:NaN;
+}
+function includesDate(label,query){
+ if(!label)return false;
+ const [start,end=start]=label.split(/\s*[-–—]\s*/);
+ const [year,month,day]=start.split('.').map(Number);
+ const parts=end.split('.').map(Number);
+ const endMonth=parts.at(-2)??month;
+ const endYear=parts.at(-3)??(endMonth<month?year+1:year);
+ const first=utcDay(year,month,day);
+ const last=utcDay(endYear,endMonth,parts.at(-1));
+ // A month/day query can hit either side of a year boundary.
+ for(let y=query.year??year;y<=(query.year??endYear);y++){
+  const candidate=utcDay(y,query.month,query.day);
+  if(first<=candidate&&candidate<=last)return true;
+ }
+ return false;
 }
 function datedMatches(query,words){
  const books=new Map(entries.map(row=>[row.link,row])),found=[];
  for(const row of entries){
   const match=row.link.match(/^(.+)#d(?:ay)?(\d+)$/);
   if(!match||query.day&&Number(match[2])!==query.day)continue;
-  const date=row.group.match(/\d{4}\.\d{2}\.\d{2}/)?.[0]||'';
-  if(query.date&&!date.endsWith(query.date))continue;
+  const date=chapterDate(row.group);
+  if(query.date&&!includesDate(date,query.date))continue;
   const book=books.get(match[1]);
   if(!book)continue;
   const rank=w=>book.name.includes(w)?25:row.name.includes(w)?12:
@@ -137,7 +166,7 @@ function results(){
    parts.append(node('summary','',m.hits.length+(' 個相符段落')));
    for(const h of m.hits){
     const item=node('a'),num=h.link.split('#').pop().replace(/^(day|d|page)/,'');
-    const label=h.link.includes('#page')?'第 '+num+' 頁':h.group.match(/\d{4}\.\d\d\.\d\d/)?.[0]||'第 '+num+' 天';
+    const label=h.link.includes('#page')?'第 '+num+' 頁':chapterDate(h.group)||'第 '+num+' 天';
     item.href=absolute(h.link);item.append(node('small','',label),node('span','',h.title));parts.append(item);
    }
    fragment.append(parts);
