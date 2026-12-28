@@ -64,5 +64,25 @@ export const tools = [
       revision: '386c6aac4dbf377c86d6d7816fb2a34c056256fa',
       source: 'https://api.github.com/repos/koviankevin/trace-studio/deployments/8504190545'
     }
+  },
+  {
+    "id": "putty",
+    "usage": "download",
+    "category": "遠端工作台",
+    "name": "PuTTY Workstation",
+    "english": "A little space for remote work.",
+    "description": "基於 PuTTY 的非官方 Windows x64 工作台，整合 SSH 終端機、SFTP、Git 與 AI 工作管理。下載後於自己的電腦使用。",
+    "tags": [
+      "Windows x64",
+      "SSH / SFTP",
+      "Git 與 AI 工作台"
+    ],
+    "url": "https://github.com/koviankevin/PuTTY-Workstation#readme",
+    "update": {
+      "publishedAt": "2026-12-27T15:15:30Z",
+      "version": "v1.8.0",
+      "revision": "release:499685380",
+      "source": "https://github.com/koviankevin/PuTTY-Workstation/releases/tag/v1.8.0"
+    }
   }
 ];
