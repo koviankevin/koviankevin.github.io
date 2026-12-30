@@ -13,3 +13,9 @@
 .by-topic .topic-top:hover{text-decoration:underline}
 @media(max-width:850px){.by-topic .feature .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.by-topic .feature .grid{grid-template-columns:1fr}.digest .row-title,.library .row-title{flex-wrap:wrap;gap:8px 12px}.topic-jump,.library-actions{gap:14px}.topic-jump a,.library-actions a{min-height:44px;display:inline-flex;align-items:center}.by-topic nav a{padding-inline:13px}}
+
+.by-topic nav,.keeps-tabs,nav.keeps-options{position:static;padding:0;box-shadow:none;border:0;background:none;height:auto}
+.by-topic nav a,.keeps-tabs a,nav.keeps-options a{height:auto;width:auto;letter-spacing:normal}
+.keeps-tabs a{border-bottom:0}
+nav.keeps-options a{border:1px solid #b9ccc6}
+.by-topic nav a:after,.keeps-tabs a:after,nav.keeps-options a:after{display:none}
