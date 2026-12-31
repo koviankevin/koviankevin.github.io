@@ -103,6 +103,14 @@ function chapterQuery(input){
   date={year:year?Number(year):null,month:Number(month),day:Number(day)};
   return ' ';
  });
+ // Full dates win. Treat a year or a calendar month as an interval, never as day 1.
+ if(!date){
+  const period=/(?<![\d./-])((?:19|20)\d{2})(?:\s*(?:年\s*|[./-]\s*)(1[0-2]|0?[1-9])(?!\d|\s*[./-]\d)\s*月?|\s*年(?!\s*\d)|(?!\s*[年./-]|\d))(?!\d)/;
+  text=text.replace(period,(_,year,month)=>{
+   date={year:Number(year),month:month?Number(month):null,day:null};
+   return ' ';
+  });
+ }
  return {day,date,text:text.trim()};
 }
 
@@ -125,6 +133,11 @@ function includesDate(label,query){
  const endYear=parts.at(-3)??(endMonth<month?year+1:year);
  const first=utcDay(year,month,day);
  const last=utcDay(endYear,endMonth,parts.at(-1));
+ if(query.day===null){
+  const lo=Date.UTC(query.year,(query.month??1)-1,1);
+  const hi=Date.UTC(query.year,query.month??12,1);
+  return first<=last&&first<hi&&last>=lo;
+ }
  // A month/day query can hit either side of a year boundary.
  for(let y=query.year??year;y<=(query.year??endYear);y++){
   const candidate=utcDay(y,query.month,query.day);
@@ -175,6 +188,20 @@ function datedMatches(query,words){
   if(parent)parent.hits=hits;
   else found.push({...hits[0],hits:hits.slice(1),rank:fits(hits[0],books.get(link),chapterDate(hits[0].group))});
  }
+ if(query.date?.day===null){
+  // Group only the matching visits. The main link starts on the first matching day.
+  const grouped=new Map();
+  for(const row of found){
+   const base=row.link.split('#')[0];
+   if(!grouped.has(base)){
+    grouped.set(base,{...row,hits:[...(row.hits||[])]});
+   }else{
+    const lead=grouped.get(base);
+    lead.hits.push(row);lead.rank=Math.max(lead.rank,row.rank);
+   }
+  }
+  return [...grouped.values()].sort((a,b)=>b.rank-a.rank||chapterDate(b.group).localeCompare(chapterDate(a.group)));
+ }
  return found.sort((a,b)=>b.rank-a.rank);
 }
 function results(){
@@ -184,7 +211,7 @@ function results(){
  const lookup=chapter.day||chapter.date;
  const terms=lookup?chapter.text.toLowerCase().split(/\s+|(?<=[a-z0-9])(?=\p{Script=Han})|(?<=\p{Script=Han})(?=[a-z0-9])/iu).map(normalize).filter(Boolean):words;
  const dated=lookup?datedMatches(chapter,terms):[];
- const matches=dated.length?dated:words.length?grouped(words):[...entries.filter(e=>!e.link.includes('#')&&!e.group.startsWith('軟體作品')).sort((a,b)=>b.group.replace(/^.*?([0-9]{4})/,'$1').localeCompare(a.group.replace(/^.*?([0-9]{4})/,'$1'))).slice(0,3),...entries.filter(e=>e.group.startsWith('軟體作品')).slice(0,2)];
+ const matches=dated.length||chapter.date?.day===null?dated:words.length?grouped(words):[...entries.filter(e=>!e.link.includes('#')&&!e.group.startsWith('軟體作品')).sort((a,b)=>b.group.replace(/^.*?([0-9]{4})/,'$1').localeCompare(a.group.replace(/^.*?([0-9]{4})/,'$1'))).slice(0,3),...entries.filter(e=>e.group.startsWith('軟體作品')).slice(0,2)];
  $('#status').textContent=!words.length?'推薦閱讀與作品':matches.length?'找到 '+matches.length+' 筆結果':'找不到符合的內容，試試「婚禮」、「布拉格」或「音剪」。';
  const fragment=document.createDocumentFragment();
  for(const m of matches){
@@ -199,7 +226,7 @@ function results(){
    parts.append(node('summary','',m.hits.length+(' 個相符段落')));
    for(const h of m.hits){
     const item=node('a'),num=h.link.split('#').pop().replace(/^(day|d|page)/,'');
-    const label=h.link.includes('#page')?'第 '+num+' 頁':chapterDate(h.group)||'第 '+num+' 天';
+    const label=h.link.includes('#page')?'第 '+num+' 頁':chapterDate(h.group)||(num==='0'?'序篇':'第 '+num+' 天');
     item.href=absolute(h.link);item.append(node('small','',label),node('span','',h.title));parts.append(item);
    }
    fragment.append(parts);
@@ -284,7 +311,8 @@ const token=here.searchParams.get(index?'backTo':'series')||'';
 const [id,num]=token.split('.');
 const group=Object.hasOwn(groups,id)?groups[id]:null;
 const pos=Number(num),entry=group?.[1]?.[pos];
-if(!index&&(!entry||!Number.isInteger(pos)||norm(dest(entry[0]))!==norm(here)))return;
+const homeSlot=document.querySelector('.family-home .edit-picks, .digest section[aria-labelledby="latest-title"] .picks');
+if(!homeSlot&&!index&&(!entry||!Number.isInteger(pos)||norm(dest(entry[0]))!==norm(here)))return;
 const css=document.createElement('link');css.rel='stylesheet';css.href=dest('series.css');document.head.append(css);
 const make=(tag,cls,text)=>{const n=document.createElement(tag);n.className=cls;n.textContent=text;return n};
 const prefix='journal:series:v1:'+home+':';
@@ -298,6 +326,43 @@ function target(g,i){
  const u=dest(groups[g][1][i][0]);u.searchParams.set('series',g+'.'+i);return u.href;
 }
 function known(path){return load('read:'+path,false)===true}
+function progress(slug,items){
+ const recent=items.findIndex(([path])=>load('last:'+slug)===path);
+ const read=items.map(([path])=>known(path));
+ const next=read.findIndex((yes,i)=>!yes&&i>=recent);
+ return {recent,read,total:read.filter(Boolean).length,i:next<0?read.indexOf(false):next};
+}
+if(homeSlot){
+ const panel=make('aside','series-home','');
+ panel.hidden=true;
+ panel.setAttribute('aria-label','接著讀主題');
+ homeSlot.before(panel);
+ function paint(){
+  const candidates=Object.entries(groups).map(([slug,[label,items]])=>({
+   slug,label,items,when:Number(load('when:'+slug,0)),...progress(slug,items)
+  })).filter(g=>g.recent>=0&&g.i>=0).sort((a,b)=>b.when-a.when);
+  const next=candidates[0];
+  panel.replaceChildren();panel.hidden=!next;
+  if(!next)return;
+  const {slug,label,items,total,i}=next;
+  const open=make('a','series-home-read','');
+  open.href=target(slug,i);
+  open.onclick=()=>save('offset:'+slug+'.'+i,88,true);
+  const meta=make('span','series-home-meta','接著讀 · '+label);
+  const count=make('span','series-home-count','已讀 '+total+' / '+items.length);
+  const title=make('strong','series-home-title',items[i][1]);
+  const step=make('span','series-home-step','第 '+(i+1)+' 篇');
+  meta.append(count);title.prepend(step);
+  open.append(meta,title);
+  const list=make('a','series-home-list','看目錄');
+  list.href=dest(home+'#'+slug).href;
+  list.setAttribute('aria-label','看「'+label+'」目錄');
+  panel.style.setProperty('--spread',100*total/items.length+'%');
+  panel.append(open,list);
+ }
+ paint();addEventListener('pageshow',paint);addEventListener('storage',paint);
+ return;
+}
 if(index){
  const draws=[];
  for(const [slug,[label,items]] of Object.entries(groups)){
@@ -322,16 +387,10 @@ if(index){
    return badge;
   });
   draws.push(()=>{
-   let total=0;
-   const read=items.map(([path],i)=>{
-    const yes=known(path);if(yes)total++;
-    badges[i].hidden=!yes;cards[i].classList.toggle('series-seen',yes);
-    return yes;
+   const {recent,read,total,i}=progress(slug,items);
+   read.forEach((yes,k)=>{
+    badges[k].hidden=!yes;cards[k].classList.toggle('series-seen',yes);
    });
-   const last=load('last:'+slug);
-   const recent=items.findIndex(([p])=>p===last);
-   const next=read.findIndex((yes,i)=>!yes&&i>=recent);
-   const i=next===-1?read.indexOf(false):next;
    count.textContent='已讀 '+total+' / '+items.length;
    count.style.setProperty('--completion',total/items.length*100+'%');
    erase.hidden=!total&&recent===-1;
@@ -359,7 +418,7 @@ if(index){
 }
 const [label,items]=group,slug=entry[0];
 const back=dest(home);back.searchParams.set('backTo',token);back.hash=id;
-save('last:'+id,slug);
+save('last:'+id,slug);save('when:'+id,Date.now());
 let read=known(slug),manual=false;
 const buttons=[];
 function mirror(){

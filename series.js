@@ -10,7 +10,8 @@ const token=here.searchParams.get(index?'backTo':'series')||'';
 const [id,num]=token.split('.');
 const group=Object.hasOwn(groups,id)?groups[id]:null;
 const pos=Number(num),entry=group?.[1]?.[pos];
-if(!index&&(!entry||!Number.isInteger(pos)||norm(dest(entry[0]))!==norm(here)))return;
+const homeSlot=document.querySelector('.family-home .edit-picks, .digest section[aria-labelledby="latest-title"] .picks');
+if(!homeSlot&&!index&&(!entry||!Number.isInteger(pos)||norm(dest(entry[0]))!==norm(here)))return;
 const css=document.createElement('link');css.rel='stylesheet';css.href=dest('series.css');document.head.append(css);
 const make=(tag,cls,text)=>{const n=document.createElement(tag);n.className=cls;n.textContent=text;return n};
 const prefix='journal:series:v1:'+home+':';
@@ -24,6 +25,43 @@ function target(g,i){
  const u=dest(groups[g][1][i][0]);u.searchParams.set('series',g+'.'+i);return u.href;
 }
 function known(path){return load('read:'+path,false)===true}
+function progress(slug,items){
+ const recent=items.findIndex(([path])=>load('last:'+slug)===path);
+ const read=items.map(([path])=>known(path));
+ const next=read.findIndex((yes,i)=>!yes&&i>=recent);
+ return {recent,read,total:read.filter(Boolean).length,i:next<0?read.indexOf(false):next};
+}
+if(homeSlot){
+ const panel=make('aside','series-home','');
+ panel.hidden=true;
+ panel.setAttribute('aria-label','接著讀主題');
+ homeSlot.before(panel);
+ function paint(){
+  const candidates=Object.entries(groups).map(([slug,[label,items]])=>({
+   slug,label,items,when:Number(load('when:'+slug,0)),...progress(slug,items)
+  })).filter(g=>g.recent>=0&&g.i>=0).sort((a,b)=>b.when-a.when);
+  const next=candidates[0];
+  panel.replaceChildren();panel.hidden=!next;
+  if(!next)return;
+  const {slug,label,items,total,i}=next;
+  const open=make('a','series-home-read','');
+  open.href=target(slug,i);
+  open.onclick=()=>save('offset:'+slug+'.'+i,88,true);
+  const meta=make('span','series-home-meta','接著讀 · '+label);
+  const count=make('span','series-home-count','已讀 '+total+' / '+items.length);
+  const title=make('strong','series-home-title',items[i][1]);
+  const step=make('span','series-home-step','第 '+(i+1)+' 篇');
+  meta.append(count);title.prepend(step);
+  open.append(meta,title);
+  const list=make('a','series-home-list','看目錄');
+  list.href=dest(home+'#'+slug).href;
+  list.setAttribute('aria-label','看「'+label+'」目錄');
+  panel.style.setProperty('--spread',100*total/items.length+'%');
+  panel.append(open,list);
+ }
+ paint();addEventListener('pageshow',paint);addEventListener('storage',paint);
+ return;
+}
 if(index){
  const draws=[];
  for(const [slug,[label,items]] of Object.entries(groups)){
@@ -48,16 +86,10 @@ if(index){
    return badge;
   });
   draws.push(()=>{
-   let total=0;
-   const read=items.map(([path],i)=>{
-    const yes=known(path);if(yes)total++;
-    badges[i].hidden=!yes;cards[i].classList.toggle('series-seen',yes);
-    return yes;
+   const {recent,read,total,i}=progress(slug,items);
+   read.forEach((yes,k)=>{
+    badges[k].hidden=!yes;cards[k].classList.toggle('series-seen',yes);
    });
-   const last=load('last:'+slug);
-   const recent=items.findIndex(([p])=>p===last);
-   const next=read.findIndex((yes,i)=>!yes&&i>=recent);
-   const i=next===-1?read.indexOf(false):next;
    count.textContent='已讀 '+total+' / '+items.length;
    count.style.setProperty('--completion',total/items.length*100+'%');
    erase.hidden=!total&&recent===-1;
@@ -85,7 +117,7 @@ if(index){
 }
 const [label,items]=group,slug=entry[0];
 const back=dest(home);back.searchParams.set('backTo',token);back.hash=id;
-save('last:'+id,slug);
+save('last:'+id,slug);save('when:'+id,Date.now());
 let read=known(slug),manual=false;
 const buttons=[];
 function mirror(){

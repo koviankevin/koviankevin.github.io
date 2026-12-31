@@ -119,3 +119,19 @@ test('day numbers, ordinary searches and browser Back preserve the selected resu
   await page.waitForFunction(({ top, href }) =>
     document.activeElement.href === href && document.querySelector('#finder').scrollTop === top, position);
 });
+
+test('whole years and months match visit dates, grouping only the matching days', async t => {
+  const { page, search } = await openSearch(t, [
+    ['跨年行', '旅行 · 2024.12.30 – 2025.01.02', 'year.html', '', ''],
+    ['一起跨年', '旅行 · 2024.12.30 – 2025.01.02', 'year.html#d1', '', ''],
+  ]);
+  for (const q of ['2018/9', '2018 年 9 月', '2018-09', '2018.9', '蜜月 2018年']) {
+    assert.ok((await search(q)).some(p => p.startsWith(trip)), q);
+    assert.equal(await page.locator('#results a[href*="#day11"]').count(), 1);
+  }
+  assert.ok((await search('2024 年 7 月 日本')).some(p => p.includes('2024-chubu')));
+  assert.ok((await search('2025年')).includes('/year.html#d1'));
+  assert.ok((await search('2025/01')).includes('/year.html#d1'));
+  assert.ok(!(await search('2025/02')).includes('/year.html#d1'));
+  assert.deepEqual(await search('2035年6月 日本'), []);
+});
