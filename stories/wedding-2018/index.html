@@ -363,4 +363,63 @@ mobile.addEventListener('change',()=>{stop();book.querySelectorAll('.page').forE
 go(Number(/^#page(\d+)$/.exec(location.hash)?.[1]||1)-1,false);
 })();
 </script>
-</body></html>
+<script>// Keep the viewer's own history, counter and swipe handlers in charge.
+(()=>{
+ const image=document.querySelector('#photo-view img,dialog#enlarged .full-frame img,#lightbox img#enlarged,#viewer img#large');
+ if(!image)return;
+ const viewer=image.closest('dialog');
+ const root=new URL('./',document.currentScript?.src||new URL('../../',location.href));
+ const layer=document.createElement('div'),preview=new Image(),notice=document.createElement('div'),retry=document.createElement('button');
+ layer.className='photo-recovery';
+ layer.style.cssText='position:absolute;inset:12% 12% 17%;pointer-events:none;display:grid;place-items:center;z-index:3';
+ preview.alt='';preview.setAttribute('aria-hidden','true');
+ preview.style.cssText='position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;pointer-events:none';
+ notice.setAttribute('role','status');
+ notice.style.cssText='position:relative;text-align:center;color:white;background:#142c30ed;border-radius:14px;padding:12px 16px;font:500 16px/1.6 system-ui;pointer-events:auto';
+ retry.type='button';retry.textContent='重新載入';
+ retry.style.cssText='position:static;display:block;min-height:44px;width:auto;height:auto;transform:none;margin:7px auto 0;padding:8px 16px;border:0;border-radius:24px;font:600 16px/1.4 system-ui;color:#173f3b;background:#fff9ec;cursor:pointer';
+ viewer.append(layer);
+ let source='',failed=false,delay=0;
+ function reset(){
+  clearTimeout(delay);source='';failed=false;
+  image.style.removeProperty('opacity');
+  layer.replaceChildren();preview.removeAttribute('src');
+ }
+ function update(){
+  const raw=image.getAttribute('src');
+  if(!viewer.open||!raw||image.complete&&image.naturalWidth){reset();return}
+  if(source!==image.src){
+   reset();source=image.src;
+   image.style.opacity='0';
+   if(source.startsWith(root.href)){
+    const path=source.slice(root.href.length);
+    if(/^(albums|travel|stories)\/.+\.webp$/i.test(path)){
+     preview.onload=()=>{if(source&&preview.naturalWidth)layer.prepend(preview)};
+     preview.src=new URL('thumbs/'+path,root).href;
+    }
+   }
+  }
+  failed=image.complete&&!image.naturalWidth;
+  clearTimeout(delay);
+  if(failed){
+   notice.replaceChildren('照片載入失敗',retry);layer.append(notice);
+  }else{
+   notice.remove();
+   delay=setTimeout(()=>{notice.textContent='照片載入中…';layer.append(notice)},450);
+  }
+ }
+ function again(){
+  if(!failed||!viewer.open||!source||source!==image.src)return;
+  failed=false;notice.remove();
+  image.removeAttribute('src');image.src=source;
+ }
+ retry.onclick=again;
+ window.addEventListener('online',again);
+ image.addEventListener('load',update);
+ image.addEventListener('error',update);
+ const observer=new MutationObserver(update);
+ observer.observe(image,{attributes:true,attributeFilter:['src']});
+ observer.observe(viewer,{attributes:true,attributeFilter:['open']});
+ update();
+})();
+</script></body></html>

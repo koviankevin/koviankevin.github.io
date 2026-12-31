@@ -56,6 +56,7 @@ test('9/28 includes both trips, but a year or a keyword narrows the chapters', a
 test('full dates locate the section and show its entire date range', async t => {
   const { page, search } = await openSearch(t);
   for (const q of ['2018.09.27', '2018.09.28', '2018/9/28', '2018-09-28', '2018年9月28日',
+                   '2018 年 9 月 28 日', '2018 / 9 / 28', '2018 . 09 . 28', '２０１８　年 ９ 月２８ 日',
                    '蜜月2018/09/28', '９月２８日 蜜月', '蜜月 第十一天 9/28']) {
     assert.deepEqual(await search(q), [last], q);
     assert.match(await page.locator('#results .hit small').innerText(), /2018\.09\.27 – 28/);

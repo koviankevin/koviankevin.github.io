@@ -98,7 +98,7 @@ function chapterQuery(input){
  text=text.replace(/第\s*(0*\d{1,2}|[一二兩三四五六七八九]?十[一二三四五六七八九]?|[一二兩三四五六七八九])\s*[天日]|(?<![A-Za-z0-9])d(?:ay)?\s*0*(\d{1,2})(?![A-Za-z0-9])/i,(raw,zh,en)=>{
   day=ordinal(zh||en);return day>0?' ':raw;
  });
- const calendar=/(?<![\d./年-])(?:(\d{4})[./年-])?(0?[1-9]|1[0-2])[./月-](0?[1-9]|[12]\d|3[01])日?(?!\d)/;
+ const calendar=/(?<![\d./年-])(?:(\d{4})\s*[./年-]\s*)?(0?[1-9]|1[0-2])\s*[./月-]\s*(0?[1-9]|[12]\d|3[01])(?!\d)(?:\s*日(?!本))?/;
  text=text.replace(calendar,(_,year,month,day)=>{
   date={year:year?Number(year):null,month:Number(month),day:Number(day)};
   return ' ';
@@ -217,7 +217,7 @@ function results(){
  for(const m of matches){
   const link=node('a','hit'),txt=node('span');
   link.href=absolute(m.link);
-  if(m.image){const image=new Image();image.alt='';image.loading='lazy';image.src=absolute(m.image);link.append(image)}
+  if(m.image){const image=new Image();image.alt='';image.loading='lazy';image.onerror=()=>{image.onerror=null;image.src=absolute(m.image)};image.src=absolute(/^(travel|stories)\/.+\.webp$/.test(m.image)?'thumbs/'+m.image:m.image);link.append(image)}
   else{const icon=node('span','symbol',m.shortcut?'→':'〈/〉');link.append(icon);if(/^https?:/.test(m.link)){link.target='_blank';link.rel='noopener noreferrer'}}
   txt.append(node('small','',m.group),node('b','',m.title));
   link.append(txt,$('.bottom a .ic').cloneNode(true));fragment.append(link);
@@ -486,4 +486,63 @@ if(/\/index\.html(?:#|$)/.test(slug)){
  for(const ev of ['wheel','touchmove','keydown','pointerdown'])addEventListener(ev,()=>{interacted=true},{passive:true});
  addEventListener('scroll',check,{passive:true});
 }
+})();
+;// Keep the viewer's own history, counter and swipe handlers in charge.
+(()=>{
+ const image=document.querySelector('#photo-view img,dialog#enlarged .full-frame img,#lightbox img#enlarged,#viewer img#large');
+ if(!image)return;
+ const viewer=image.closest('dialog');
+ const root=new URL('./',document.currentScript?.src||new URL('../../',location.href));
+ const layer=document.createElement('div'),preview=new Image(),notice=document.createElement('div'),retry=document.createElement('button');
+ layer.className='photo-recovery';
+ layer.style.cssText='position:absolute;inset:12% 12% 17%;pointer-events:none;display:grid;place-items:center;z-index:3';
+ preview.alt='';preview.setAttribute('aria-hidden','true');
+ preview.style.cssText='position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;pointer-events:none';
+ notice.setAttribute('role','status');
+ notice.style.cssText='position:relative;text-align:center;color:white;background:#142c30ed;border-radius:14px;padding:12px 16px;font:500 16px/1.6 system-ui;pointer-events:auto';
+ retry.type='button';retry.textContent='重新載入';
+ retry.style.cssText='position:static;display:block;min-height:44px;width:auto;height:auto;transform:none;margin:7px auto 0;padding:8px 16px;border:0;border-radius:24px;font:600 16px/1.4 system-ui;color:#173f3b;background:#fff9ec;cursor:pointer';
+ viewer.append(layer);
+ let source='',failed=false,delay=0;
+ function reset(){
+  clearTimeout(delay);source='';failed=false;
+  image.style.removeProperty('opacity');
+  layer.replaceChildren();preview.removeAttribute('src');
+ }
+ function update(){
+  const raw=image.getAttribute('src');
+  if(!viewer.open||!raw||image.complete&&image.naturalWidth){reset();return}
+  if(source!==image.src){
+   reset();source=image.src;
+   image.style.opacity='0';
+   if(source.startsWith(root.href)){
+    const path=source.slice(root.href.length);
+    if(/^(albums|travel|stories)\/.+\.webp$/i.test(path)){
+     preview.onload=()=>{if(source&&preview.naturalWidth)layer.prepend(preview)};
+     preview.src=new URL('thumbs/'+path,root).href;
+    }
+   }
+  }
+  failed=image.complete&&!image.naturalWidth;
+  clearTimeout(delay);
+  if(failed){
+   notice.replaceChildren('照片載入失敗',retry);layer.append(notice);
+  }else{
+   notice.remove();
+   delay=setTimeout(()=>{notice.textContent='照片載入中…';layer.append(notice)},450);
+  }
+ }
+ function again(){
+  if(!failed||!viewer.open||!source||source!==image.src)return;
+  failed=false;notice.remove();
+  image.removeAttribute('src');image.src=source;
+ }
+ retry.onclick=again;
+ window.addEventListener('online',again);
+ image.addEventListener('load',update);
+ image.addEventListener('error',update);
+ const observer=new MutationObserver(update);
+ observer.observe(image,{attributes:true,attributeFilter:['src']});
+ observer.observe(viewer,{attributes:true,attributeFilter:['open']});
+ update();
 })();
