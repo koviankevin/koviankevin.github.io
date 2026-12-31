@@ -63,6 +63,18 @@ test('full dates locate the section and show its entire date range', async t => 
   }
 });
 
+test('combined days use one bookmark without falling back to unrelated body text', async t => {
+  const { page, search } = await openSearch(t);
+  for (const q of ['蜜月 第12天', '捷奧 第十二天', '蜜月 Day 12', '蜜月 D12', '2018/9/28 第 12 天']) {
+    assert.deepEqual(await search(q), [last], q);
+    assert.match(await page.locator('#results .hit small').innerText(), /第 12 天.*2018\.09\.27 – 28/);
+  }
+  assert.deepEqual(await search('2018/9/28'), [last]);
+  assert.match(await page.locator('#results .hit small').innerText(), /第 11–12 天/);
+  assert.deepEqual(await search('蜜月 第13天'), []);
+  assert.deepEqual(await search('蜜月 第12天 9/26'), []);
+});
+
 test('inclusive chapter ranges cross month and year boundaries without rolling invalid dates', async t => {
   const { search } = await openSearch(t, [
     ['測試旅程', '旅行', 'fixture.html', '', ''],

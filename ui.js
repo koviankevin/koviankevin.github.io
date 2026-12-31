@@ -88,7 +88,7 @@ function grouped(words){
 }
 // Match chapter ordinals as numbers, not as digits anywhere in the article.
 function chapterQuery(input){
- let day=0,date=null,text=input.normalize('NFKC');
+ let day=0,kind='',date=null,text=input.normalize('NFKC');
  const digit='零一二三四五六七八九';
  const ordinal=s=>{
   if(/^\d+$/.test(s))return Number(s);
@@ -96,8 +96,10 @@ function chapterQuery(input){
   return b===undefined?digit.indexOf(a):(a?digit.indexOf(a):1)*10+(b?digit.indexOf(b):0);
  };
  text=text.replace(/第\s*(0*\d{1,2}|[一二兩三四五六七八九]?十[一二三四五六七八九]?|[一二兩三四五六七八九])\s*[天日]|(?<![A-Za-z0-9])d(?:ay)?\s*0*(\d{1,2})(?![A-Za-z0-9])/i,(raw,zh,en)=>{
-  day=ordinal(zh||en);return day>0?' ':raw;
+  day=ordinal(zh||en);if(day>0)kind='day';
+  return kind?' ':raw;
  });
+
  const calendar=/(?<![\d./年-])(?:(\d{4})\s*[./年-]\s*)?(0?[1-9]|1[0-2])\s*[./月-]\s*(0?[1-9]|[12]\d|3[01])(?!\d)(?:\s*日(?!本))?/;
  text=text.replace(calendar,(_,year,month,day)=>{
   date={year:year?Number(year):null,month:Number(month),day:Number(day)};
@@ -111,7 +113,7 @@ function chapterQuery(input){
    return ' ';
   });
  }
- return {day,date,text:text.trim()};
+ return {day,kind,date,text:text.trim()};
 }
 
 // Keep the original label for display, including abbreviated ends such as “– 28”.
@@ -124,8 +126,8 @@ function utcDay(year,month,day){
  // Reject calendar overflow (e.g. February 30) instead of matching March.
  return date.getUTCMonth()===month-1&&date.getUTCDate()===day?time:NaN;
 }
-function includesDate(label,query){
- if(!label)return false;
+function dateBounds(label){
+ if(!label)return [NaN,NaN];
  const [start,end=start]=label.split(/\s*[-–—]\s*/);
  const [year,month,day]=start.split('.').map(Number);
  const parts=end.split('.').map(Number);
@@ -133,17 +135,47 @@ function includesDate(label,query){
  const endYear=parts.at(-3)??(endMonth<month?year+1:year);
  const first=utcDay(year,month,day);
  const last=utcDay(endYear,endMonth,parts.at(-1));
+ return [first,last];
+}
+function includesDate(label,query){
+ const [first,last]=dateBounds(label);
  if(query.day===null){
   const lo=Date.UTC(query.year,(query.month??1)-1,1);
   const hi=Date.UTC(query.year,query.month??12,1);
   return first<=last&&first<hi&&last>=lo;
  }
+ if(!(first<=last))return false;
+ const year=new Date(first).getUTCFullYear(),endYear=new Date(last).getUTCFullYear();
  // A month/day query can hit either side of a year boundary.
  for(let y=query.year??year;y<=(query.year??endYear);y++){
   const candidate=utcDay(y,query.month,query.day);
   if(first<=candidate&&candidate<=last)return true;
  }
  return false;
+}
+// A combined day chapter has a single bookmark. Repeat visits use their own ordinals.
+function chapterInfo(link,date,group=''){
+ const match=link.match(/#(day|d)(\d+)$/);
+ if(!match)return null;
+ const start=Number(match[2]),visits=/\d+\s*次出遊/.test(group);
+ let end=start;
+ if(start&&match[1]==='day'&&!visits){
+  const [first,last]=dateBounds(date);
+  if(last>first)end+=(last-first)/86400000;
+ }
+ return {start,end,visits};
+}
+function matchesChapter(info,query){
+ if(!query.kind)return true;
+ if(!info)return false;
+ if(query.kind==='prologue')return info.start===0;
+ if(query.kind==='visit'&&!info.visits)return false;
+ return query.day>=info.start&&query.day<=info.end;
+}
+function chapterLabel({start,end,visits},day){
+ if(!start)return '序篇';
+ const label=day|| (start===end?start:start+'–'+end);
+ return '第 '+label+(visits?' 次':' 天');
 }
 function datedMatches(query,words){
  const chapterRoots=new Set(entries.filter(r=>/#d(?:ay)?\d+$/.test(r.link)).map(r=>r.link.split('#')[0]));
@@ -158,7 +190,7 @@ function datedMatches(query,words){
   const match=row.link.match(/^(.+)#d(?:ay)?(\d+)$/);
   const date=chapterDate(row.group);
   if(!match){
-   if(!query.date||query.day)continue;
+   if(!query.date||query.kind)continue;
    const page=row.link.match(/^(.+)#page\d+$/);
    if(page){
     const book=books.get(page[1]);
@@ -174,13 +206,14 @@ function datedMatches(query,words){
    }
    continue;
   }
-  if(query.day&&Number(match[2])!==query.day)continue;
   if(query.date&&!includesDate(date,query.date))continue;
   const book=books.get(match[1]);
   if(!book)continue;
+  const info=chapterInfo(row.link,date,book.group);
+  if(!matchesChapter(info,query))continue;
   const rank=fits(row,book,date);
   if(rank<0)continue;
-  const label=match[2]==='0'?'序篇':'第 '+Number(match[2])+(/\d+\s*次出遊/.test(book.group)?' 次':' 天');
+  const label=chapterLabel(info,query.day);
   found.push({...row,group:book.title+' · '+label+(date?' · '+date:''),image:row.image||book.image,rank});
  }
  for(const [link,hits] of spreads){
@@ -208,10 +241,10 @@ function results(){
  const chapter=chapterQuery(input.value);
 
  const words=input.value.normalize('NFKC').replace(/12\s*強/g,'十二強').trim().split(/\s+|(?<=[a-z0-9])(?=\p{Script=Han})|(?<=\p{Script=Han})(?=[a-z0-9])/iu).map(normalize).filter(Boolean);
- const lookup=chapter.day||chapter.date;
+ const lookup=chapter.kind||chapter.date;
  const terms=lookup?chapter.text.toLowerCase().split(/\s+|(?<=[a-z0-9])(?=\p{Script=Han})|(?<=\p{Script=Han})(?=[a-z0-9])/iu).map(normalize).filter(Boolean):words;
  const dated=lookup?datedMatches(chapter,terms):[];
- const matches=dated.length||chapter.date?.day===null?dated:words.length?grouped(words):[...entries.filter(e=>!e.link.includes('#')&&!e.group.startsWith('軟體作品')).sort((a,b)=>b.group.replace(/^.*?([0-9]{4})/,'$1').localeCompare(a.group.replace(/^.*?([0-9]{4})/,'$1'))).slice(0,3),...entries.filter(e=>e.group.startsWith('軟體作品')).slice(0,2)];
+ const matches=dated.length||chapter.kind==='day'||chapter.date?.day===null?dated:words.length?grouped(words):[...entries.filter(e=>!e.link.includes('#')&&!e.group.startsWith('軟體作品')).sort((a,b)=>b.group.replace(/^.*?([0-9]{4})/,'$1').localeCompare(a.group.replace(/^.*?([0-9]{4})/,'$1'))).slice(0,3),...entries.filter(e=>e.group.startsWith('軟體作品')).slice(0,2)];
  $('#status').textContent=!words.length?'推薦閱讀與作品':matches.length?'找到 '+matches.length+' 筆結果':'找不到符合的內容，試試「婚禮」、「布拉格」或「音剪」。';
  const fragment=document.createDocumentFragment();
  for(const m of matches){
