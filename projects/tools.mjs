@@ -79,10 +79,10 @@ export const tools = [
     ],
     "url": "https://github.com/koviankevin/PuTTY-Workstation#readme",
     "update": {
-      "publishedAt": "2027-01-01T00:41:05Z",
-      "version": "v1.19.0",
-      "revision": "release:505981571",
-      "source": "https://github.com/koviankevin/PuTTY-Workstation/releases/tag/v1.19.0"
+      "publishedAt": "2027-01-01T06:36:28Z",
+      "version": "v1.22.0",
+      "revision": "release:506201884",
+      "source": "https://github.com/koviankevin/PuTTY-Workstation/releases/tag/v1.22.0"
     }
   }
 ];
